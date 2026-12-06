@@ -566,6 +566,28 @@ font_size = 30
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ankp"]
+bg_color = Color(0, 0, 0, 0.4)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_am3no"]
+bg_color = Color(0, 0.5, 0.22941172, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_s6h7x"]
+font_size = 17
+
 [sub_resource type="LabelSettings" id="LabelSettings_0ankp"]
 font_size = 70
 outline_size = 10
@@ -663,10 +685,8 @@ process_material = SubResource("ParticleProcessMaterial_0to5b")
 unique_name_in_owner = true
 position = Vector2(0, -103)
 sprite_frames = SubResource("SpriteFrames_d7dfr")
-animation = &"parry"
+animation = &"attack3"
 autoplay = "run"
-frame = 4
-frame_progress = 1.0
 
 [node name="Hitbox" type="CollisionShape2D" parent="Player" unique_id=495363885]
 position = Vector2(0, -102)
@@ -723,13 +743,63 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="Layer" type="ColorRect" parent="CanvasLayer/Control" unique_id=1224537529]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0, 0, 0.25)
+
 [node name="Score" type="Label" parent="CanvasLayer/Control" unique_id=1393195288]
 unique_name_in_owner = true
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -30.0
+offset_right = 30.0
+offset_bottom = 42.0
+grow_horizontal = 2
 text = "分数"
 label_settings = SubResource("LabelSettings_6687g")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control" unique_id=162415114]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/Control/MarginContainer" unique_id=508733560]
+layout_mode = 2
+
+[node name="HPBar" type="ProgressBar" parent="CanvasLayer/Control/MarginContainer/VBoxContainer2" unique_id=206319327]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(500, 40)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_0ankp")
+theme_override_styles/fill = SubResource("StyleBoxFlat_am3no")
+value = 50.0
+show_percentage = false
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/MarginContainer/VBoxContainer2/HPBar" unique_id=1820163941]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+
+[node name="HP" type="Label" parent="CanvasLayer/Control/MarginContainer/VBoxContainer2/HPBar/MarginContainer" unique_id=479864211]
+unique_name_in_owner = true
+layout_mode = 2
+text = "100%"
+label_settings = SubResource("LabelSettings_s6h7x")
+vertical_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control" unique_id=885096486]
 layout_mode = 1

@@ -4,6 +4,9 @@ class_name WorldManager
 const SPEEDLERP = 0.1
 const MAXSEGMENT = 3
 const DASHCD = 1
+const INPUT_BUFFER_TIME = 0.2
+const DASH_TIME = 0.2
+enum PlayerState {RUN, ATTACK, PARRY, DASH, JUMP}
 const SEGMENTHITBOX = {
 	1: {
 		"start": 0,
@@ -42,48 +45,68 @@ static var score: float = 0
 @onready var attackBox: Area2D = $%AttackBox
 @onready var attackHitbox: CollisionShape2D = $%AttackBox/Hitbox
 @onready var scorer: Label = $%Score
-var state = "run"
+@onready var layer: ColorRect = $%Layer
+@onready var hpbar: ProgressBar = $%HPBar
+@onready var hplabel: Label = $%HP
+var state: PlayerState = PlayerState.RUN
 var dasherMat: ShaderMaterial
 var segment = 0
 var currentSpeed = 1
 var textureUseSpeed = true
 var tick = 0
 var segmentAnimationID = 1
-var willNextSegment = false
+var maxHp: float = 100
+var hp: float = 100
+var uiHp: float = 0
+var defense: float = 0
 var spawnTick = 0
+var input_buffer := {"attack": 0.0, "parry": 0.0, "dash": 0.0, "jump": 0.0}
+var dash_timer := 0.0
+var dash_visual_timer := 0.0
+var attack_sword_timer := -1.0
+var saved_action_speed := 1.0
+var action_finished := false
+var hit_targets: Array[int] = []
 func _ready() -> void:
 	if Engine.is_editor_hint(): return
 	attractor = $%Attractor
 	dasherMat = dasher.material
-	inputAttackLoop()
-	inputDashLoop()
-	inputJumpLoop()
-	inputParryLoop()
+	playerTexture.play("run")
+	playerTexture.animation_finished.connect(func(): action_finished = true)
 	attackBox.body_entered.connect(attackTest)
 	hurtbox.body_entered.connect(parryTest)
-	parser.parseFile("res://sheets/PEP_选必一_Unit1.txt")
+	parser.parseFile("res://sheets/PEP_选必一.txt")
+	parser.words.erase(&"")
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint(): return
 	tick += delta
+	_update_player_fsm(delta)
 	currentSpeed = lerpf(currentSpeed, speed, SPEEDLERP)
 	if textureUseSpeed:
 		playerTexture.speed_scale = currentSpeed
 	animator.speed_scale = currentSpeed
 	trail.speed_scale = currentSpeed
 	trail.amount_ratio = currentSpeed
-	attackHitbox.disabled = !sword.is_playing() || playerTexture.frame >= SEGMENTHITBOX[segmentAnimationID]["start"] && playerTexture.frame <= SEGMENTHITBOX[segmentAnimationID]["end"]
+	attackHitbox.disabled = !(state == PlayerState.ATTACK && sword.is_playing() && _combo_frame() >= SEGMENTHITBOX[segmentAnimationID]["start"] && _combo_frame() <= SEGMENTHITBOX[segmentAnimationID]["end"])
 	score += SCOREPERSECOND * speed * delta
-	scorer.text = "分数：%d\n分数倍率：%.1f%%" % [score, speed * 100]
+	scorer.text = "分数：%d"%score
 	if tick - spawnTick > 2:
 		var count = get_tree().get_node_count_in_group("enemies")
 		if count > 0:
 			for enemy in get_tree().get_nodes_in_group("enemies"):
 				if enemy is Enemy:
 					if enemy.position.x < getViewrect().position.x:
+						hurt(randf_range(10, 20))
 						enemy.queue_free()
 		else:
 			generateQuestion("【%s】的意思是？", parser.words.keys().pick_random(), 4)
 	speed += 0.05 * delta
+	uiHp = lerpf(uiHp, hp, 0.1)
+	hpbar.max_value = maxHp
+	hpbar.value = uiHp
+	var uiprogress = hp / maxHp
+	hplabel.text = "%.1f%%" % (uiprogress * 100)
+	layer.modulate.a = 1 - uiprogress
 func generateQuestion(template: String, word: StringName, answerCount: int):
 	questionLabel.text = template % word
 	var quest = parser.words[word]
@@ -107,13 +130,17 @@ func generateQuestion(template: String, word: StringName, answerCount: int):
 			enemy.defenseType = Enemy.DefenseType.ATTACK
 		add_child(enemy)
 		i += 1
+func hurt(amount: float):
+	var total = amount / (1 + defense / 100)
+	hp -= total
 func extreme():
 	extremeAnimator.stop()
 	extremeAnimator.play("extreme")
 func attackTest(body: Node):
 	if body is Enemy:
-		if state == "attack":
-			state = "run"
+		if state == PlayerState.ATTACK:
+			if body.get_instance_id() in hit_targets: return
+			hit_targets.append(body.get_instance_id())
 			effectShoot("SwordHit", body.position)
 			body.apply_central_impulse(Vector2(2000, 0))
 			body.animator.play("hurt")
@@ -127,104 +154,161 @@ func attackTest(body: Node):
 					randf_range(0.8, 1.2) * Vector2.ONE
 				)
 			get_tree().paused = true
-			await get_tree().create_timer(1.0 / 15).timeout
+			await get_tree().create_timer(1.0 / 20).timeout
 			get_tree().paused = false
 			body.kill(Enemy.DefenseType.ATTACK)
+			await body.animator.animation_finished
+			body.invincible()
 func parryTest(body: Node):
 	if body is Enemy:
-		if state == "parry":
-			state = "run"
+		if state == PlayerState.PARRY:
+			if body.get_instance_id() in hit_targets: return
+			hit_targets.append(body.get_instance_id())
 			extreme()
 			effectShoot("Parry", parryer.global_position)
 			effectShoot("ParrySparks", parryer.global_position)
 			shake(0.3, 30)
-			body.animator.play("parry")
+			body.animator.play("hurt")
 			body.apply_central_impulse(Vector2(2000, 0))
 			body.kill(Enemy.DefenseType.PARRY)
-func inputJumpLoop():
-	if !Engine.is_editor_hint():
-		while true:
-			await get_tree().process_frame
-			if state == "run" && Input.is_action_just_pressed("jump"):
-				state = "jump"
-				jumper.play("jump")
-				await jumper.animation_finished
-				state = "run"
-func inputDashLoop():
-	if !Engine.is_editor_hint():
-		while true:
-			await get_tree().process_frame
-			if state == "run" && Input.is_action_just_pressed("dash"):
-				state = "dash"
-				playAudio("dash.wav")
-				speed += 5
-				await get_tree().create_timer(0.2).timeout
-				speed -= 5
-				state = "run"
-				var start = tick
-				dasherAnchor.show()
-				while tick - start < DASHCD:
-					await get_tree().process_frame
-					var progress = (tick - start) / DASHCD
-					dasherMat.set_shader_parameter("angle", -1 + 0.7 * progress)
-				dasherAnchor.hide()
-func inputAttackLoop():
-	if !Engine.is_editor_hint():
-		willNextSegment = false
-		var final = speed
-		while true:
-			await get_tree().process_frame
-			if state in ["run", "attack"] && (willNextSegment || Input.is_action_just_pressed("attack")):
-				state = "attack"
-				if !willNextSegment:
-					final = speed
-				speed = 0
-				willNextSegment = false
-				textureUseSpeed = false
-				playerTexture.speed_scale = 1
-				player.position.y = 49
-				segmentAnimationID = segment % MAXSEGMENT + 1
-				var start = tick
-				var started = false
-				playerTexture.play("attack%d" % segmentAnimationID)
-				playAudio("swing%d.mp3" % segmentAnimationID)
-				while playerTexture.is_playing():
-					await get_tree().process_frame
-					if !started && segmentAnimationID == 1:
-						if tick - start >= 0.08:
-							sword.visible = true
-							sword.frame = 0
-							sword.play("attack")
-							started = true
-					if Input.is_action_just_pressed("attack"):
-						willNextSegment = true
+			await body.animator.animation_finished
+			body.invincible()
+func _combo_frame() -> int:
+	return sword.frame
+
+func _update_player_fsm(delta: float) -> void:
+	for action in input_buffer:
+		if state == PlayerState.RUN:
+			input_buffer[action] = maxf(0.0, input_buffer[action] - delta)
+		if Input.is_action_just_pressed(action):
+			input_buffer[action] = INPUT_BUFFER_TIME
+
+	# Dash is the only action that interrupts an active state.
+	if input_buffer["dash"] > 0.0:
+		input_buffer["dash"] = 0.0
+		_enter_dash()
+		return
+
+	if dash_visual_timer > 0.0:
+		dash_visual_timer = maxf(0.0, dash_visual_timer - delta)
+		var progress := 1.0 - dash_visual_timer / DASHCD
+		dasherMat.set_shader_parameter("angle", -1.0 + 0.7 * progress)
+		if is_zero_approx(dash_visual_timer):
+			dasherAnchor.hide()
+
+	match state:
+		PlayerState.RUN:
+			if input_buffer["attack"] > 0.0:
+				input_buffer["attack"] = 0.0
+				segment = 0
+				_enter_attack()
+			elif input_buffer["parry"] > 0.0:
+				input_buffer["parry"] = 0.0
+				_enter_guard()
+			elif input_buffer["jump"] > 0.0:
+				input_buffer["jump"] = 0.0
+				_enter_jump()
+		PlayerState.ATTACK:
+			if attack_sword_timer >= 0.0:
+				attack_sword_timer -= delta
+				if attack_sword_timer <= 0.0:
+					sword.visible = true
+					sword.frame = 0
+					sword.play("attack")
+			if action_finished:
 				segment += 1
-				if !willNextSegment:
-					player.position.y = 93
-					segment = 0
-					playerTexture.play("run")
-					speed = final
-					textureUseSpeed = true
-					sword.visible = false
-					sword.pause()
-func inputParryLoop():
-	if !Engine.is_editor_hint():
-		while true:
-			await get_tree().process_frame
-			if state in ["run", "attack"] && Input.is_action_just_pressed("parry"):
-				state = "parry"
-				var final = speed
-				speed = 0
-				textureUseSpeed = false
-				playerTexture.play("parry")
-				await playerTexture.animation_finished
-				playerTexture.play("run")
-				speed = final
-				textureUseSpeed = true
+				if input_buffer["attack"] > 0.0 && segment < MAXSEGMENT:
+					input_buffer["attack"] = 0.0
+					_enter_attack()
+				else:
+					_finish_action()
+		PlayerState.PARRY:
+			if action_finished:
+				_finish_action()
+		PlayerState.JUMP:
+			if !jumper.is_playing():
+				_finish_action()
+		PlayerState.DASH:
+			dash_timer -= delta
+			if dash_timer <= 0.0:
+				speed -= 5.0
+				dash_visual_timer = DASHCD
+				dasherAnchor.show()
+				_enter_run()
+
+func _enter_attack() -> void:
+	action_finished = false
+	hit_targets.clear()
+	state = PlayerState.ATTACK
+	saved_action_speed = speed if segment == 0 else saved_action_speed
+	speed = 0.0
+	textureUseSpeed = false
+	playerTexture.speed_scale = 1.0
+	player.position.y = 49
+	segmentAnimationID = segment + 1
+	playerTexture.play("attack%d" % segmentAnimationID)
+	playAudio("swing%d.mp3" % segmentAnimationID)
+	attack_sword_timer = 0.08 if segmentAnimationID == 1 else -1.0
+
+func _enter_guard() -> void:
+	action_finished = false
+	hit_targets.clear()
+	playerTexture.speed_scale = 1.0
+	state = PlayerState.PARRY
+	saved_action_speed = speed
+	speed = 0.0
+	textureUseSpeed = false
+	playerTexture.play("parry")
+
+func _enter_jump() -> void:
+	state = PlayerState.JUMP
+	jumper.play("jump")
+
+func _enter_dash() -> void:
+	var interrupted_state: PlayerState = state
+	state = PlayerState.DASH
+	# Interrupting an action restores its normal pose and speed before applying dash.
+	if interrupted_state == PlayerState.ATTACK || interrupted_state == PlayerState.PARRY:
+		speed = saved_action_speed
+		textureUseSpeed = true
+	player.position.y = 93
+	segment = 0
+	attack_sword_timer = -1.0
+	sword.visible = false
+	sword.pause()
+	playerTexture.play("run")
+	jumper.stop()
+	if interrupted_state != PlayerState.DASH:
+		speed += 5.0
+	dash_timer = DASH_TIME
+	dash_visual_timer = 0.0
+	dasherAnchor.hide()
+	playAudio("dash.wav")
+
+func _finish_action() -> void:
+	if state == PlayerState.ATTACK || state == PlayerState.PARRY:
+		speed = saved_action_speed
+	textureUseSpeed = true
+	segment = 0
+	attack_sword_timer = -1.0
+	sword.visible = false
+	sword.pause()
+	_enter_run()
+
+func _enter_run() -> void:
+	state = PlayerState.RUN
+	player.position.y = 93
+	textureUseSpeed = true
+	if playerTexture.animation != "run":
+		playerTexture.play("run")
 func playAudio(fn: StringName):
-	audio.stream = load("res://player/sound/%s" % fn)
-	audio.play()
-	await audio.finished
+	# Each sound owns its playback, so a new action cannot replace its tail.
+	var voice := audio.duplicate() as AudioStreamPlayer2D
+	voice.autoplay = false
+	voice.stream = load("res://player/sound/%s" % fn)
+	audio.get_parent().add_child(voice)
+	voice.finished.connect(voice.queue_free)
+	voice.play()
 func effectShoot(nam: StringName, pos: Vector2, rot: float = 0, scal: Vector2 = Vector2.ONE):
 	var instance = (load("res://effects/%s.tscn" % nam) as PackedScene).instantiate() as Node2D
 	instance.position = pos

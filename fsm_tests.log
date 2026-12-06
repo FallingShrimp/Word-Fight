@@ -1,0 +1,57 @@
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+PASS: full vocabulary loaded
+PASS: attack enters
+PASS: early buffered attack reaches segment 2
+PASS: buffer reaches segment 3
+PASS: combo completes
+PASS: dash interrupts attack
+PASS: dash does not stack boost
+PASS: dash finishes
+PASS: interrupted action cleans up
+PASS: dash interrupts parry
+PASS: dash does not stack boost
+PASS: dash finishes
+PASS: interrupted action cleans up
+PASS: dash interrupts jump
+PASS: dash does not stack boost
+PASS: dash finishes
+PASS: interrupted action cleans up
+PASS: no premature interrupt: attack
+PASS: buffered action executes: attack
+PASS: buffered action completes: attack
+PASS: no premature interrupt: parry
+PASS: buffered action executes: parry
+PASS: buffered action completes: parry
+PASS: no premature interrupt: jump
+PASS: buffered action executes: jump
+PASS: buffered action completes: jump
+PASS: attack buffers attack without interruption
+PASS: attack -> attack returns to run
+PASS: attack buffers parry without interruption
+PASS: attack -> parry returns to run
+PASS: attack buffers jump without interruption
+PASS: attack -> jump returns to run
+PASS: parry buffers attack without interruption
+PASS: parry -> attack returns to run
+PASS: parry buffers parry without interruption
+PASS: parry -> parry returns to run
+PASS: parry buffers jump without interruption
+PASS: parry -> jump returns to run
+PASS: jump buffers attack without interruption
+PASS: jump -> attack returns to run
+PASS: jump buffers parry without interruption
+PASS: jump -> parry returns to run
+PASS: jump buffers jump without interruption
+PASS: jump -> jump returns to run
+PASS: dash buffers attack without interruption
+PASS: dash -> attack returns to run
+PASS: dash buffers parry without interruption
+PASS: dash -> parry returns to run
+PASS: dash buffers jump without interruption
+PASS: dash -> jump returns to run
+PASS: attack1 frames preserved
+PASS: attack2 frames preserved
+PASS: attack3 frames preserved
+PASS: sword frames preserved
+FAILURES: 0

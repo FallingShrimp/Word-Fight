@@ -34,9 +34,9 @@ func kill(by: DefenseType):
 		apply_central_impulse(Vector2(0, -10000))
 		await get_tree().create_timer(1).timeout
 		queue_free()
-func escape():
-	WorldManager.getScore(-20)
-	queue_free()
+func invincible():
+	hitbox.set_deferred("disabled", true)
+	modulate.a *= 0.5
 static func craete(nam: StringName, worm: WordParser.Word):
 	var instance = preload("res://enemy/enemy.tscn").instantiate() as Enemy
 	instance.wordName = nam

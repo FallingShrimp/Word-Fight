@@ -19,6 +19,7 @@ func createMap(src: String) -> Dictionary[StringName, Word]:
 	var result: Dictionary[StringName, Word] = {}
 	var lines = src.split("\n")
 	for line in lines:
+		if line.strip_edges().is_empty(): continue
 		var parts = line.split("/")
 		var command = parts[0].to_lower().strip_edges()
 		var rest = "/".join(parts.slice(1))
@@ -30,8 +31,9 @@ func createMap(src: String) -> Dictionary[StringName, Word]:
 		match command:
 			"r":
 				var newparser = WordParser.new()
-				if newparser.parseFile(referencePath.path_join(rest)) == OK:
+				if newparser.parseFile(referencePath.path_join(rest.strip_edges())) == OK:
 					result.merge(newparser.words, true)
+				newparser.free()
 			_:
 				var word = Word.new()
 				match command:
@@ -56,6 +58,7 @@ func parseFile(fp: String) -> Error:
 	running = true
 	var f = FileAccess.open(fp, FileAccess.ModeFlags.READ)
 	if !is_instance_valid(f) || f.get_error() != OK:
+		running = false
 		return ERR_FILE_CANT_OPEN
 	referencePath = fp.get_base_dir()
 	words.merge(createMap(f.get_as_text()), true)
