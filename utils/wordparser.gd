@@ -44,11 +44,11 @@ func createMap(src: String) -> Dictionary[StringName, Word]:
 				word.childrens = childrens
 				result[wordName] = word
 	return result
-func parseText(txt: String) -> Error:
+func parseText(txt: String, basePath: String = ".") -> Error:
 	if running:
 		return ERR_ALREADY_IN_USE
 	running = true
-	referencePath = "."
+	referencePath = basePath
 	words.merge(createMap(txt), true)
 	running = false
 	return OK

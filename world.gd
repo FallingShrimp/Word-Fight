@@ -53,6 +53,7 @@ static var score: float = 0
 @onready var hplabel: Label = $%HP
 @onready var diff: HSlider = $%Diff
 @onready var startBtn: Button = $%StartBtn
+@onready var importBtn: Button = $%ImportBtn
 @onready var tiper: Label = $%Tiper
 @onready var starter: Control = $%Starter
 var state: PlayerState = PlayerState.RUN
@@ -80,6 +81,9 @@ var missedThisWave := false
 var wavePerfect := true
 var waveStarted := false
 var useSheet: String
+var sheetBasePath := "res://sheets"
+var sheetDialog: FileDialog
+var sheetError: AcceptDialog
 static var doubleScoreWaves := 0
 var spawnTick = 0
 var input_buffer := {"attack": 0.0, "parry": 0.0, "dash": 0.0, "jump": 0.0}
@@ -102,11 +106,33 @@ func _ready() -> void:
 	hurtbox.body_entered.connect(parryTest)
 	var f = FileAccess.open("res://sheets/PEP_选必一.txt", FileAccess.ModeFlags.READ)
 	useSheet = f.get_as_text()
+	sheetDialog = FileDialog.new()
+	sheetDialog.title = "Choose a word sheet"
+	sheetDialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
+	sheetDialog.access = FileDialog.ACCESS_FILESYSTEM
+	sheetDialog.filters = PackedStringArray(["*.txt ; Word sheets", "* ; All files"])
+	sheetDialog.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(sheetDialog)
+	sheetDialog.file_selected.connect(_import_sheet)
+	importBtn.pressed.connect(func(): sheetDialog.popup_centered_ratio(0.7))
+	sheetError = AcceptDialog.new()
+	sheetError.title = "Could not load sheet"
+	sheetError.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(sheetError)
 	get_tree().paused = true
 	startBtn.pressed.connect(
 		func():
-			parser.parseText(useSheet)
+			parser.words.clear()
+			parser.parseText(useSheet, sheetBasePath)
 			parser.words.erase(&"")
+			if parser.words.is_empty():
+				_show_sheet_error("This sheet has no words. Please choose another file.")
+				return
+			for word in parser.words.values():
+				for child in word.childrens:
+					if not parser.words.has(child):
+						_show_sheet_error("A word is missing: " + str(child))
+						return
 			difficulty = diff.value
 			starter.hide()
 			get_tree().paused = false
@@ -156,11 +182,12 @@ func generateQuestion(template: String, word: StringName, answerCount: int):
 	var quest = parser.words[word]
 	var truthAnswer = quest.childrens.pick_random()
 	var answers = [truthAnswer]
-	while len(answers) < answerCount:
-		var key = parser.words.keys().pick_random() as StringName
-		var value = parser.words[key] as WordParser.Word
-		if value.type != quest.type && key not in quest.childrens:
-			answers.append(key)
+	var choices: Array = []
+	for key in parser.words:
+		if parser.words[key].type != quest.type and key not in quest.childrens:
+			choices.append(key)
+	choices.shuffle()
+	answers.append_array(choices.slice(0, maxi(0, answerCount - 1)))
 	answers.shuffle()
 	var i = 0
 	for answerWord in answers:
@@ -468,3 +495,20 @@ func miss_enemy(amount: float) -> void:
 	if firstMissGuard and not missedThisWave: amount *= 0.5
 	missedThisWave = true
 	hurt(amount)
+
+func _import_sheet(path: String) -> void:
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		_show_sheet_error("Cannot read this file. Please choose another file.")
+		return
+	var text := file.get_as_text()
+	if text.strip_edges().is_empty():
+		_show_sheet_error("This file is empty. Please choose another file.")
+		return
+	useSheet = text
+	sheetBasePath = path.get_base_dir()
+	importBtn.text = "Sheet: " + path.get_file()
+
+func _show_sheet_error(message: String) -> void:
+	sheetError.dialog_text = message
+	sheetError.popup_centered()

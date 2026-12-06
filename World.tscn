@@ -934,7 +934,7 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6687g")
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/Starter/PanelContainer" unique_id=1305072607]
-modulate = Color(1, 1, 1, 0.35000002)
+modulate = Color(1, 1, 1, 0.25)
 layout_mode = 2
 texture = ExtResource("79_am3no")
 expand_mode = 1
@@ -991,7 +991,7 @@ layout_mode = 2
 theme = ExtResource("80_6687g")
 text = "Start"
 
-[node name="StartBtn2" type="Button" parent="CanvasLayer/Starter/PanelContainer/Control/MarginContainer/PanelContainer/VBoxContainer" unique_id=1128474863]
+[node name="ImportBtn" type="Button" parent="CanvasLayer/Starter/PanelContainer/Control/MarginContainer/PanelContainer/VBoxContainer" unique_id=1128474863]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("80_6687g")
