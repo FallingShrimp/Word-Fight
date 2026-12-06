@@ -408,6 +408,15 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("40_fotg4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_fotg4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_fotg4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_fotg4")
 }],
 "loop": false,
 "name": &"parry",
@@ -692,7 +701,7 @@ process_material = SubResource("ParticleProcessMaterial_0to5b")
 unique_name_in_owner = true
 position = Vector2(0, -103)
 sprite_frames = SubResource("SpriteFrames_d7dfr")
-animation = &"attack3"
+animation = &"parry"
 autoplay = "run"
 
 [node name="Hitbox" type="CollisionShape2D" parent="Player" unique_id=495363885]
