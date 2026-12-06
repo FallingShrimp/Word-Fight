@@ -64,6 +64,18 @@ var uiHp: float = 0
 var defense: float = 0
 var attackSpeedMult: float = 1.0
 var comboAttackSpeed: float = 1.0
+var parryHeal := 0.0
+var thirdHitBonus := 0.0
+var shields := 0
+var dashHitBonus := 0.0
+var dashBonusReady := false
+var cleanWaveReward := false
+var cleanWaves := 0
+var firstMissGuard := false
+var missedThisWave := false
+var wavePerfect := true
+var waveStarted := false
+static var doubleScoreWaves := 0
 var spawnTick = 0
 var input_buffer := {"attack": 0.0, "parry": 0.0, "dash": 0.0, "jump": 0.0}
 var dash_timer := 0.0
@@ -74,6 +86,7 @@ var action_finished := false
 var hit_targets: Array[int] = []
 func _ready() -> void:
 	if Engine.is_editor_hint(): return
+	doubleScoreWaves = 0
 	attractor = $%Attractor
 	dasherMat = dasher.material
 	playerTexture.play("run")
@@ -93,7 +106,7 @@ func _physics_process(delta: float) -> void:
 	trail.speed_scale = currentSpeed
 	trail.amount_ratio = currentSpeed
 	attackHitbox.disabled = !(state == PlayerState.ATTACK && sword.is_playing() && _combo_frame() >= SEGMENTHITBOX[segmentAnimationID]["start"] && _combo_frame() <= SEGMENTHITBOX[segmentAnimationID]["end"])
-	score += SCOREPERSECOND * speed * delta
+	score += SCOREPERSECOND * speed * delta * scoreMult * (2.0 if doubleScoreWaves > 0 else 1.0)
 	scorer.text = "%d"%score
 	if tick - spawnTick > 3:
 		var count = get_tree().get_node_count_in_group("enemies")
@@ -101,25 +114,18 @@ func _physics_process(delta: float) -> void:
 			for enemy in get_tree().get_nodes_in_group("enemies"):
 				if enemy is Enemy:
 					if enemy.position.x < getViewrect().position.x:
-						hurt(randf_range(10, 20))
+						if not enemy.killing:
+							miss_enemy(randf_range(10, 20))
 						enemy.queue_free()
 		else:
+			if waveStarted:
+				finish_wave()
+			else:
+				tiper.text = "Choose the right answer!"
+			waveStarted = true
+			wavePerfect = true
+			missedThisWave = false
 			generateQuestion("【%s】", parser.words.keys().pick_random(), 4)
-			var reward = "no reward.."
-			match randi_range(0, 3):
-				0:
-					reward = "less 10% damage"
-					defense += 10
-				1:
-					reward = "extra 8% scores"
-					scoreMult += 0.08
-				2:
-					reward = "+15 HP"
-					hp = clamp(hp + 10, 0, maxHp)
-				3:
-					reward = "extra 15% attack speed"
-					attackSpeedMult += 0.15
-			tiper.text = "Wave cleared! You got %s." % reward
 	speed += 0.05 * delta
 	uiHp = lerpf(uiHp, hp, 0.1)
 	hpbar.max_value = maxHp
@@ -151,9 +157,13 @@ func generateQuestion(template: String, word: StringName, answerCount: int):
 		add_child(enemy)
 		i += 1
 func hurt(amount: float):
+	if shields > 0:
+		shields -= 1
+		tiper.text = "Shield used. No damage!"
+		return
 	var total = amount / (1 + defense / 100)
 	hp -= total
-	if hp < 0:
+	if hp <= 0:
 		golay.show()
 		get_tree().paused = true
 func extreme():
@@ -179,7 +189,7 @@ func attackTest(body: Node):
 			get_tree().paused = true
 			await get_tree().create_timer(1.0 / 20).timeout
 			get_tree().paused = false
-			body.kill(Enemy.DefenseType.ATTACK)
+			body.kill(Enemy.DefenseType.ATTACK, reward_hit(body, Enemy.DefenseType.ATTACK))
 			await body.animator.animation_finished
 			body.invincible()
 func parryTest(body: Node):
@@ -193,7 +203,7 @@ func parryTest(body: Node):
 			shake(0.3, 30)
 			body.animator.play("hurt")
 			body.apply_central_impulse(Vector2(2000, 0))
-			body.kill(Enemy.DefenseType.PARRY)
+			body.kill(Enemy.DefenseType.PARRY, reward_hit(body, Enemy.DefenseType.PARRY))
 			await body.animator.animation_finished
 			body.invincible()
 func _combo_frame() -> int:
@@ -292,6 +302,7 @@ func _enter_jump() -> void:
 	jumper.play("jump")
 
 func _enter_dash() -> void:
+	dashBonusReady = true
 	var interrupted_state: PlayerState = state
 	state = PlayerState.DASH
 	# Interrupting an action restores its normal pose and speed before applying dash.
@@ -352,4 +363,90 @@ func shake(duration: float, indensity: float):
 		await get_tree().process_frame
 		camera.offset = Vector2.from_angle(randf_range(-1, 1) * TAU) * randf_range(0, indensity)
 static func getScore(mult: float):
-	score += SCOREPERSECOND * speed * mult * scoreMult
+	score += SCOREPERSECOND * speed * mult * scoreMult * (2.0 if doubleScoreWaves > 0 else 1.0)
+
+# Reward IDs 0-3 retain the original rewards. New upgrades are 4-11.
+func grant_reward(id: int) -> String:
+	match id:
+		0:
+			defense += 10
+			return "+10 defense"
+		1:
+			scoreMult += 0.08
+			return "+8% score"
+		2:
+			hp = minf(hp + 15, maxHp)
+			return "+15 HP"
+		3:
+			attackSpeedMult += 0.15
+			return "+15% attack speed"
+		4:
+			parryHeal += 3
+			return "Perfect parrying heals +3 HP"
+		5:
+			thirdHitBonus += 0.20
+			return "Third hits give +20% score"
+		6:
+			shields += 1
+			return "One shield to stop the next hit"
+		7:
+			dashHitBonus += 0.30
+			return "First hit after a dash: +30% score"
+		8:
+			cleanWaveReward = true
+			cleanWaves = 0
+			return "3 perfect waves give an extra reward"
+		9:
+			firstMissGuard = true
+			return "Take half damage when first miss in each wave"
+		10:
+			maxHp += 10
+			hp = minf(hp + 10, maxHp)
+			return "+10 max HP"
+		11:
+			doubleScoreWaves += 3
+			return "Double score for the next 3 waves"
+	return ""
+
+func roll_reward() -> String:
+	# Basic rewards are common; double score is rare. Do not roll owned one-time upgrades.
+	var pool: Array[int] = [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 10, 10, 11]
+	if not cleanWaveReward: pool.append(8)
+	if not firstMissGuard: pool.append(9)
+	return grant_reward(pool.pick_random())
+
+func finish_wave() -> void:
+	# Expire the wave just completed before rolling rewards for the next wave.
+	doubleScoreWaves = maxi(0, doubleScoreWaves - 1)
+	var extra := false
+	if cleanWaveReward:
+		cleanWaves = cleanWaves + 1 if wavePerfect else 0
+		if cleanWaves >= 3:
+			cleanWaves = 0
+			extra = true
+	var message := "Wave cleared! " + roll_reward()
+	if extra: message += "\nExtra reward! " + roll_reward()
+	tiper.text = message
+
+func reward_hit(body: Enemy, by: Enemy.DefenseType) -> float:
+	if body.killing: return 0.0
+	if body.defenseType != by:
+		wavePerfect = false
+		if by == Enemy.DefenseType.ATTACK: dashBonusReady = false
+		return 0.0
+	var bonus := 1.0
+	if by == Enemy.DefenseType.PARRY:
+		hp = minf(maxHp, hp + parryHeal)
+	elif by == Enemy.DefenseType.ATTACK:
+		if segmentAnimationID == 3: bonus += thirdHitBonus
+		if dashBonusReady:
+			bonus += dashHitBonus
+			dashBonusReady = false
+	# Freeze the value before Enemy's delayed death; attack sets global speed to zero.
+	return SCOREPERSECOND * maxf(saved_action_speed, 1.0) * 10 * scoreMult * bonus * (2.0 if doubleScoreWaves > 0 else 1.0)
+
+func miss_enemy(amount: float) -> void:
+	wavePerfect = false
+	if firstMissGuard and not missedThisWave: amount *= 0.5
+	missedThisWave = true
+	hurt(amount)
