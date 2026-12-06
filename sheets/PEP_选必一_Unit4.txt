@@ -1,0 +1,243 @@
+E/interaction:交流,相互影响
+E/vary:ⅵ根据情况变化,改变
+E/appropriate:合适的,恰当的
+E/by contrast:相比之下
+E/approve:同意批准,赞成,通过
+E/demonstrate:表现,表达,证明,说明
+E/gesture:姿势,姿态,手势
+E/witness:当场看到,目击,见证目击者,证人
+E/employ:使用,应用,雇用
+E/identical:相同的
+E/interpret:把理解解释为口译
+E/differ:ⅵ相异,不同于
+E/by comparison (:与相比较
+E/cheek:脸颊,面颊
+E/favour:恩惠,有利于帮助,赞同,较喜欢,选择
+E/bow:点头低头弓,蝴蝶结,鞠躬
+E/waist:腰,腰部
+E/make inferences:推断,推理
+E/break down:分解,打破,消除
+E/barrier:隔阂,障碍
+E/fake:假的,假装的,冒充的
+E/anger:怒气使生气,愤怒,激怒
+E/reliable:可信赖的,可靠的
+E/incident:严重事件,冲突,发生的事情
+E/trial:审判,审讯,试用,试验
+E/slight:略微的,细小的,轻微的
+E/slightly:略微,稍微
+E/twin:双胞胎之,双胞胎之一的,孪生之一的孪生之一
+E/nonverbal:不涉及言语的,非言语的
+E/assessment:评价,评定
+E/assess:评价,评估
+E/internal:内部的,里面的
+E/straighten up:收拾整齐,整理,直起来
+E/slump:ⅵ垂头弯腰地走或坐等
+E/pose:为画像、拍照等摆的姿势摆好姿势造成威胁、问题等,故作姿态
+E/bend:使弯曲,倾斜,偏向
+E/reveal:揭示,显示,露出
+E/clarify:使更清晰易懂,澄清,阐明
+E/in other words:也就是说,换句话说
+E/educator:教师,教育家,教育工作者
+E/tick:给试卷、问题等打钩号钟表发出嘀嗒声钩号
+E/tendency:倾向,趋势
+E/lower:下方的,减少下面的,把放低,较少的,降低
+E/imply:意味着,暗示
+E/barely:几乎不,刚刚,勉强才能
+E/chin:下巴
+E/occupy:占据,占用
+E/stare:ⅵ盯着看,凝视凝视
+E/ceiling:上限,天花板
+E/distract:使分心,分散注意力
+E/perceive:察觉,理解,看待
+E/distinguish:区分,辨别
+E/anxiety:害怕,担心,焦虑
+E/chest:胸膛,胸部
+E/embarrassed:尴尬的,难堪的
+E/ashamed:惭愧,羞愧
+E/merely:仅仅,只不过,只是
+E/call on (:正式邀请,短暂地访问,要求某人讲话等
+E/bother:不便,因操心麻烦,费心,麻烦
+E/weep:哭泣,流泪
+E/at work:在工作,有某种影响
+E/conflict:冲突冲突,抵触,矛盾
+E/inquire:打听,询问
+E/ultimately:最后,最终
+E/adjust:使习惯,调整,调节适应
+E/intervene:介入,干预
+E/react:回应,对起反应,对食物等有不良反应
+E/component:组成部分,零件
+E/tone:日吻,腔调,语气
+E/Brazil:巴西国家名
+E/Bulgaria:保加利亚国家名
+E/Albania:阿尔巴尼亚国家名
+C/ⅵ垂头弯腰地走或坐等:slump
+C/ⅵ根据情况变化:vary
+C/ⅵ盯着看:stare
+C/ⅵ相异:differ
+C/上限:ceiling
+C/下巴:chin
+C/下方的:lower
+C/不便:bother
+C/不同于:differ
+C/不涉及言语的:nonverbal
+C/与相比较:by comparison (
+C/严重事件:incident
+C/为画像、拍照等摆的姿势摆好姿势造成威胁、问题等:pose
+C/也就是说:in other words
+C/交流:interaction
+C/仅仅:merely
+C/介入:intervene
+C/使习惯:adjust
+C/使分心:distract
+C/使弯曲:bend
+C/使更清晰易懂:clarify
+C/使用:employ
+C/保加利亚国家名:Bulgaria
+C/倾向:tendency
+C/倾斜:bend
+C/假的:artificial,fake
+C/假装的:fake
+C/偏向:bend
+C/内部的:internal
+C/冒充的:fake
+C/冲突:incident
+C/冲突冲突:conflict
+C/减少下面的:lower
+C/凝视凝视:stare
+C/几乎不:barely
+C/分散注意力:distract
+C/分解:break down
+C/刚刚:barely
+C/勉强才能:barely
+C/区分:distinguish
+C/占据:occupy
+C/占用:occupy
+C/双胞胎之:twin
+C/双胞胎之一的:twin
+C/发生的事情:incident
+C/只不过:merely
+C/只是:merely
+C/可信赖的:reliable
+C/可靠的:reliable,secure
+C/合适的:appropriate
+C/同意批准:approve
+C/哭泣:weep
+C/回应:react
+C/因操心麻烦:bother
+C/在工作:at work
+C/天花板:ceiling
+C/姿势:gesture
+C/姿态:gesture
+C/孪生之一的孪生之一:twin
+C/审判:trial
+C/审讯:trial
+C/害怕:anxiety
+C/察觉:perceive
+C/对起反应:react
+C/对食物等有不良反应:react
+C/尴尬的:embarrassed
+C/巴西国家名:Brazil
+C/干预:intervene
+C/应用:employ
+C/当场看到:witness
+C/怒气使生气:anger
+C/恩惠:favour
+C/恰当的:appropriate
+C/惭愧:ashamed
+C/意味着:imply
+C/愤怒:anger
+C/手势:gesture
+C/打听:inquire
+C/打破:break down
+C/把放低:lower
+C/把理解解释为口译:interpret
+C/抵触:conflict
+C/担心:anxiety
+C/换句话说:in other words
+C/推断:infer,make inferences
+C/推理:make inferences
+C/揭示:reveal
+C/收拾整齐:straighten up
+C/改变:switch,vary
+C/故作姿态:pose
+C/教师:educator
+C/教育家:educator
+C/教育工作者:educator
+C/整理:straighten up
+C/日吻:tone
+C/显示:reveal
+C/暗示:imply
+C/最后:ultimately
+C/最终:ultimately
+C/有利于帮助:favour
+C/有某种影响:at work
+C/正式邀请:call on (
+C/流泪:weep
+C/消除:break down
+C/澄清:clarify
+C/激怒:anger
+C/点头低头弓:bow
+C/焦虑:anxiety
+C/理解:perceive
+C/略微:slightly
+C/略微的:slight
+C/目击:witness
+C/直起来:straighten up
+C/相互影响:interaction
+C/相同的:identical
+C/相比之下:by contrast
+C/看待:perceive
+C/矛盾:conflict
+C/短暂地访问:call on (
+C/稍微:slightly
+C/组成部分:component
+C/细小的:slight
+C/给试卷、问题等打钩号钟表发出嘀嗒声钩号:tick
+C/羞愧:ashamed
+C/胸膛:chest
+C/胸部:chest
+C/脸颊:cheek
+C/腔调:tone
+C/腰:waist
+C/腰部:waist
+C/蝴蝶结:bow
+C/表现:demonstrate
+C/表达:demonstrate
+C/要求某人讲话等:call on (
+C/见证目击者:witness
+C/证人:witness
+C/证明:demonstrate
+C/评价:assess,assessment,evaluate
+C/评估:assess,evaluate
+C/评定:assessment
+C/试用:trial
+C/试验:trial
+C/询问:inquire
+C/语气:tone
+C/说明:demonstrate
+C/调整:adjust
+C/调节适应:adjust
+C/费心:bother
+C/赞同:favour
+C/赞成:approve
+C/趋势:tendency
+C/轻微的:slight
+C/较喜欢:favour
+C/较少的:lower
+C/辨别:distinguish
+C/选择:favour
+C/通过:approve
+C/里面的:internal
+C/阐明:clarify
+C/阿尔巴尼亚国家名:Albania
+C/降低:lower
+C/隔阂:barrier
+C/障碍:barrier
+C/难堪的:embarrassed
+C/雇用:employ
+C/零件:component
+C/露出:reveal
+C/非言语的:nonverbal
+C/面颊:cheek
+C/鞠躬:bow
+C/麻烦:bother

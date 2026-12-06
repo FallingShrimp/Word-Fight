@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://cu58oarfexsuh"]
+
+[ext_resource type="Script" uid="uid://c32psn87b11yd" path="res://effects/sword_hit.gd" id="1_hnsap"]
+[ext_resource type="AudioStream" uid="uid://dtbr6m3ireuai" path="res://player/sound/body-hit.mp3" id="1_proyy"]
+
+[sub_resource type="Curve" id="Curve_proyy"]
+_data = [Vector2(0.25, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_hnsap"]
+curve = SubResource("Curve_proyy")
+
+[sub_resource type="Curve" id="Curve_30aun"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_proyy"]
+curve = SubResource("Curve_30aun")
+
+[sub_resource type="Gradient" id="Gradient_hnsap"]
+colors = PackedColorArray(1, 0, 0, 1, 0.34654802, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5efm5"]
+gradient = SubResource("Gradient_hnsap")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jibiu"]
+particle_flag_disable_z = true
+angle_min = -360.0
+angle_max = 360.00003
+angle_curve = SubResource("CurveTexture_proyy")
+direction = Vector3(1, -1, 0)
+initial_velocity_min = 1000.0
+initial_velocity_max = 3000.0
+gravity = Vector3(0, 8500, 0)
+scale_min = 10.0
+scale_max = 30.0
+color_initial_ramp = SubResource("GradientTexture1D_5efm5")
+alpha_curve = SubResource("CurveTexture_hnsap")
+
+[node name="SwordHit" type="Node2D" unique_id=1797479604]
+script = ExtResource("1_hnsap")
+
+[node name="Particle" type="GPUParticles2D" parent="." unique_id=2092077346]
+unique_name_in_owner = true
+emitting = false
+amount = 25
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_jibiu")
+
+[node name="Audio" type="AudioStreamPlayer2D" parent="." unique_id=1810138400]
+unique_name_in_owner = true
+stream = ExtResource("1_proyy")

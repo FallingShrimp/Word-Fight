@@ -1,0 +1,3 @@
+R/:/mnt/data/vocab_tables/F.txt
+C/张贴:post,put
+E/post:张贴,邮寄,帖子

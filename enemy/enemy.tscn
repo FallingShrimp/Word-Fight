@@ -1,0 +1,200 @@
+[gd_scene format=3 uid="uid://8d85802o5oaa"]
+
+[ext_resource type="Script" uid="uid://cv6wr0nmly3w6" path="res://enemy/enemy.gd" id="1_2mvqj"]
+[ext_resource type="Shader" uid="uid://b5eb8hdo2k1gf" path="res://enemy/hurt.gdshader" id="2_ofsxj"]
+
+[sub_resource type="Animation" id="Animation_ppra6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Texture/CanvasGroup:material:shader_parameter/enabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("%Box:scale:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.1, 0, 0.1, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Texture/CanvasGroup:material:shader_parameter/color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_p200p"]
+resource_name = "hurt"
+length = 0.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Texture/CanvasGroup:material:shader_parameter/enabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("%Box:scale:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(1, 0, 0, 0.25, -1.5, 1, -0.25, 1, 0, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Texture/CanvasGroup:material:shader_parameter/color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ofsxj"]
+resource_name = "hurt"
+length = 0.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Texture/CanvasGroup:material:shader_parameter/enabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("%Box:scale:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(1, 0, 0, 0.25, -1.5, 1, -0.25, 1, 0, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Texture/CanvasGroup:material:shader_parameter/color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pmsee"]
+_data = {
+&"RESET": SubResource("Animation_ppra6"),
+&"hurt": SubResource("Animation_p200p"),
+&"parry": SubResource("Animation_ofsxj")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ofsxj"]
+resource_local_to_scene = true
+shader = ExtResource("2_ofsxj")
+shader_parameter/enabled = false
+shader_parameter/color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_scxef"]
+content_margin_left = 50.0
+content_margin_top = 10.0
+content_margin_right = 50.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.6578363, 0.6578363, 0.6578363, 1)
+corner_radius_top_left = 1000
+corner_radius_top_right = 1000
+corner_radius_bottom_right = 1000
+corner_radius_bottom_left = 1000
+
+[sub_resource type="LabelSettings" id="LabelSettings_2mvqj"]
+font_size = 80
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ofsxj"]
+resource_local_to_scene = true
+size = Vector2(225, 103)
+
+[node name="Enemy" type="RigidBody2D" unique_id=221438456]
+collision_layer = 2
+collision_mask = 0
+gravity_scale = 0.0
+lock_rotation = true
+linear_damp = 1.0
+script = ExtResource("1_2mvqj")
+
+[node name="Hurter" type="AnimationPlayer" parent="." unique_id=1139952243]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_pmsee")
+
+[node name="Texture" type="Node2D" parent="." unique_id=1788389137]
+
+[node name="CanvasGroup" type="CanvasGroup" parent="Texture" unique_id=704058007]
+material = SubResource("ShaderMaterial_ofsxj")
+
+[node name="Box" type="PanelContainer" parent="Texture/CanvasGroup" unique_id=805560261]
+unique_name_in_owner = true
+self_modulate = Color(0.6929111, 0.31328973, 0, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -133.5
+offset_top = -65.0
+offset_right = 133.5
+offset_bottom = 65.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(1, 0.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_scxef")
+
+[node name="Text" type="Label" parent="Texture/CanvasGroup/Box" unique_id=790591966]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Text"
+label_settings = SubResource("LabelSettings_2mvqj")
+
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=18749258]
+unique_name_in_owner = true
+shape = SubResource("RectangleShape2D_ofsxj")

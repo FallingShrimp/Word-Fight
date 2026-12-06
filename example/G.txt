@@ -1,0 +1,6 @@
+R/:A.txt
+R/:B.txt
+E/operate:操作,运行,做手术
+C/操作:operate,handle
+R/:C.txt
+E/lie:躺,说谎,位于

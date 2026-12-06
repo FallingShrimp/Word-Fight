@@ -1,0 +1,10 @@
+C/放置:put,lay,set,place
+C/书:book
+E/put:放置,张贴,摆
+E/run:跑,运行,经营
+E/book:书,预订
+E/beautiful:优美,漂亮
+C/电脑:computer,PC
+R/:B.txt
+E/timeout:超时
+C/跑:run,operate

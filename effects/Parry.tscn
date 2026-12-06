@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://c4xqbo2qrhejq"]
+
+[ext_resource type="Texture2D" uid="uid://vugtpomhee5p" path="res://player/parry/ball/ParrySparkAccurate0.png" id="1_i3wpb"]
+[ext_resource type="Texture2D" uid="uid://cs4ie33pju3ei" path="res://player/parry/ball/ParrySparkAccurate1.png" id="2_w4tia"]
+[ext_resource type="Texture2D" uid="uid://d2ke3itb47otg" path="res://player/parry/ball/ParrySparkAccurate2.png" id="3_rbdtt"]
+[ext_resource type="Texture2D" uid="uid://u1m17fbmpf2t" path="res://player/parry/ball/ParrySparkAccurate3.png" id="4_cov23"]
+[ext_resource type="Texture2D" uid="uid://1ff45sooy14x" path="res://player/parry/ball/ParrySparkAccurate4.png" id="5_t1px6"]
+[ext_resource type="Texture2D" uid="uid://cd0tp0o6ha7wh" path="res://player/parry/ball/ParrySparkAccurate5.png" id="6_l5mnw"]
+[ext_resource type="Texture2D" uid="uid://de7wnxwilnqti" path="res://player/parry/ball/ParrySparkAccurate6.png" id="7_hw62r"]
+[ext_resource type="AudioStream" uid="uid://ddvljxreduhqm" path="res://effects/sounds/perfect-parry.wav" id="8_w4tia"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xmi32"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_i3wpb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_w4tia")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_rbdtt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_cov23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_cov23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_cov23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_t1px6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_l5mnw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_hw62r")
+}],
+"loop": false,
+"name": &"default",
+"speed": 15.0
+}]
+
+[sub_resource type="Animation" id="Animation_kbkw8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_g5sj7"]
+resource_name = "spawn"
+length = 0.6
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4l6vx"]
+_data = {
+&"RESET": SubResource("Animation_kbkw8"),
+&"spawn": SubResource("Animation_g5sj7")
+}
+
+[node name="Parry" type="Node2D" unique_id=734670872]
+scale = Vector2(1.5, 1.5)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=749824968]
+sprite_frames = SubResource("SpriteFrames_xmi32")
+autoplay = "default"
+frame = 8
+frame_progress = 1.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1959591550]
+libraries/ = SubResource("AnimationLibrary_4l6vx")
+autoplay = &"spawn"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=94364366]
+stream = ExtResource("8_w4tia")
+autoplay = true

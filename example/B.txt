@@ -1,0 +1,5 @@
+C/预订:book,reserve
+E/reserve:预订,保留,储备
+E/lay:放置,躺,下蛋
+R/:C.txt
+C/躺:lay,lie

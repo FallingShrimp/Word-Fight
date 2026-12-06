@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://cqrcdc1dr4h0u"]
+
+[ext_resource type="Texture2D" uid="uid://cgs82608lto4p" path="res://effects/parry/star.svg" id="1_b3j4a"]
+[ext_resource type="Script" uid="uid://08jkejgcmptk" path="res://effects/parry_sparks.gd" id="1_ft7pg"]
+
+[sub_resource type="Curve" id="Curve_ft7pg"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_6r5on"]
+curve = SubResource("Curve_ft7pg")
+
+[sub_resource type="Curve" id="Curve_xs7tc"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_etnl1"]
+curve = SubResource("Curve_xs7tc")
+
+[sub_resource type="Gradient" id="Gradient_b3j4a"]
+colors = PackedColorArray(0, 0.84636307, 0.44957992, 1, 0.6139929, 1, 0.918325, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ft7pg"]
+gradient = SubResource("Gradient_b3j4a")
+
+[sub_resource type="Curve" id="Curve_k7wum"]
+_data = [Vector2(0.50546443, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_i82rm"]
+curve = SubResource("Curve_k7wum")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_md2um"]
+particle_flag_disable_z = true
+angle_min = -360.0
+angle_max = 360.00003
+angle_curve = SubResource("CurveTexture_etnl1")
+direction = Vector3(2, -1, 0)
+spread = 60.0
+initial_velocity_min = 1500.0
+initial_velocity_max = 4000.0
+gravity = Vector3(0, 10000, 0)
+scale_min = 0.25
+scale_max = 0.39999998
+scale_curve = SubResource("CurveTexture_i82rm")
+color_initial_ramp = SubResource("GradientTexture1D_ft7pg")
+alpha_curve = SubResource("CurveTexture_6r5on")
+
+[node name="ParrySparks" type="Node2D" unique_id=1065770846]
+script = ExtResource("1_ft7pg")
+
+[node name="P" type="GPUParticles2D" parent="." unique_id=839110064]
+unique_name_in_owner = true
+emitting = false
+amount = 100
+texture = ExtResource("1_b3j4a")
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_md2um")
