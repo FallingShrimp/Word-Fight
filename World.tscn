@@ -561,9 +561,14 @@ height = 296.0
 radius = 190.0
 height = 512.0
 
+[sub_resource type="LabelSettings" id="LabelSettings_qbbl8"]
+font_size = 40
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_6687g"]
-font_size = 30
-outline_size = 5
+font_size = 20
+outline_size = 2
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ankp"]
@@ -594,9 +599,11 @@ outline_size = 10
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_am3no"]
-font_size = 40
-outline_size = 7
-outline_color = Color(0, 0, 0, 1)
+font_size = 30
+font_color = Color(1, 1, 1, 0.4)
+
+[sub_resource type="LabelSettings" id="LabelSettings_fotg4"]
+font_size = 200
 
 [node name="World" type="Node2D" unique_id=237944942]
 script = ExtResource("1_2dftf")
@@ -753,18 +760,31 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 0, 0, 0.25)
 
-[node name="Score" type="Label" parent="CanvasLayer/Control" unique_id=1393195288]
-unique_name_in_owner = true
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/Control" unique_id=110306969]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -30.0
 offset_right = 30.0
-offset_bottom = 42.0
+offset_bottom = 69.0
 grow_horizontal = 2
+theme_override_constants/margin_top = 30
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/Control/MarginContainer2" unique_id=1583367571]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/MarginContainer2/VBoxContainer2" unique_id=501324956]
+layout_mode = 2
+text = "Score"
+label_settings = SubResource("LabelSettings_qbbl8")
+
+[node name="Score" type="Label" parent="CanvasLayer/Control/MarginContainer2/VBoxContainer2" unique_id=1393195288]
+unique_name_in_owner = true
+layout_mode = 2
 text = "分数"
 label_settings = SubResource("LabelSettings_6687g")
+horizontal_alignment = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control" unique_id=162415114]
 layout_mode = 0
@@ -819,19 +839,43 @@ grow_vertical = 2
 layout_mode = 2
 alignment = 1
 
-[node name="Label" type="Label" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer" unique_id=1484578849]
-layout_mode = 2
-text = "请问："
-label_settings = SubResource("LabelSettings_0ankp")
-
 [node name="Question" type="Label" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer" unique_id=2008383327]
 unique_name_in_owner = true
 layout_mode = 2
-text = "%QUESTION%%QUESTION%%QUESTION%"
+text = "Ready for 3 seconds..."
 label_settings = SubResource("LabelSettings_0ankp")
 
-[node name="Label" type="Label" parent="CanvasLayer/Control/VBoxContainer" unique_id=765740]
+[node name="Tiper" type="Label" parent="CanvasLayer/Control/VBoxContainer" unique_id=765740]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
-text = "请斩碎错误答案，格挡正确答案。"
+text = "(Right click) Parry the RIGHT answer, and
+(Left click) shatter the WRONG answer!"
 label_settings = SubResource("LabelSettings_am3no")
+
+[node name="GO" type="ColorRect" parent="CanvasLayer/Control" unique_id=1243468539]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0, 0, 1)
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/GO" unique_id=846224822]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.0
+offset_top = -11.5
+offset_right = 46.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "GAME OVER"
+label_settings = SubResource("LabelSettings_fotg4")

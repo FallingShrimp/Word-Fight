@@ -43,7 +43,7 @@ script = ExtResource("1_hnsap")
 [node name="Particle" type="GPUParticles2D" parent="." unique_id=2092077346]
 unique_name_in_owner = true
 emitting = false
-amount = 25
+amount = 75
 one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_jibiu")

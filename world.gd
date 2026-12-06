@@ -24,6 +24,7 @@ const SEGMENTHITBOX = {
 const SCOREPERSECOND = 100
 static var attractor: Node2D
 static var speed: float = 1
+static var scoreMult: float = 1
 static var playerSpeed: float = 1
 static var score: float = 0
 @onready var animator: AnimationPlayer = $%Animator
@@ -46,8 +47,10 @@ static var score: float = 0
 @onready var attackHitbox: CollisionShape2D = $%AttackBox/Hitbox
 @onready var scorer: Label = $%Score
 @onready var layer: ColorRect = $%Layer
+@onready var golay: ColorRect = $%GO
 @onready var hpbar: ProgressBar = $%HPBar
 @onready var hplabel: Label = $%HP
+@onready var tiper: Label = $%Tiper
 var state: PlayerState = PlayerState.RUN
 var dasherMat: ShaderMaterial
 var segment = 0
@@ -89,8 +92,8 @@ func _physics_process(delta: float) -> void:
 	trail.amount_ratio = currentSpeed
 	attackHitbox.disabled = !(state == PlayerState.ATTACK && sword.is_playing() && _combo_frame() >= SEGMENTHITBOX[segmentAnimationID]["start"] && _combo_frame() <= SEGMENTHITBOX[segmentAnimationID]["end"])
 	score += SCOREPERSECOND * speed * delta
-	scorer.text = "分数：%d"%score
-	if tick - spawnTick > 2:
+	scorer.text = "%d"%score
+	if tick - spawnTick > 3:
 		var count = get_tree().get_node_count_in_group("enemies")
 		if count > 0:
 			for enemy in get_tree().get_nodes_in_group("enemies"):
@@ -99,7 +102,19 @@ func _physics_process(delta: float) -> void:
 						hurt(randf_range(10, 20))
 						enemy.queue_free()
 		else:
-			generateQuestion("【%s】的意思是？", parser.words.keys().pick_random(), 4)
+			generateQuestion("【%s】", parser.words.keys().pick_random(), 4)
+			var reward = "no reward.."
+			match randi_range(0, 3):
+				0:
+					reward = "less 10% damage"
+					defense += 10
+				1:
+					reward = "extra 8% scores"
+					scoreMult += 0.08
+				2:
+					reward = "+10 HP"
+					hp = clamp(hp + 10, 0, maxHp)
+			tiper.text = "Wave cleared! You got %s." % reward
 	speed += 0.05 * delta
 	uiHp = lerpf(uiHp, hp, 0.1)
 	hpbar.max_value = maxHp
@@ -133,6 +148,9 @@ func generateQuestion(template: String, word: StringName, answerCount: int):
 func hurt(amount: float):
 	var total = amount / (1 + defense / 100)
 	hp -= total
+	if hp < 0:
+		golay.show()
+		get_tree().paused = true
 func extreme():
 	extremeAnimator.stop()
 	extremeAnimator.play("extreme")
@@ -325,4 +343,4 @@ func shake(duration: float, indensity: float):
 		await get_tree().process_frame
 		camera.offset = Vector2.from_angle(randf_range(-1, 1) * TAU) * randf_range(0, indensity)
 static func getScore(mult: float):
-	score += SCOREPERSECOND * speed * mult
+	score += SCOREPERSECOND * speed * mult * scoreMult
