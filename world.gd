@@ -62,6 +62,8 @@ var maxHp: float = 100
 var hp: float = 100
 var uiHp: float = 0
 var defense: float = 0
+var attackSpeedMult: float = 1.0
+var comboAttackSpeed: float = 1.0
 var spawnTick = 0
 var input_buffer := {"attack": 0.0, "parry": 0.0, "dash": 0.0, "jump": 0.0}
 var dash_timer := 0.0
@@ -112,8 +114,11 @@ func _physics_process(delta: float) -> void:
 					reward = "extra 8% scores"
 					scoreMult += 0.08
 				2:
-					reward = "+10 HP"
+					reward = "+15 HP"
 					hp = clamp(hp + 10, 0, maxHp)
+				3:
+					reward = "extra 15% attack speed"
+					attackSpeedMult += 0.15
 			tiper.text = "Wave cleared! You got %s." % reward
 	speed += 0.05 * delta
 	uiHp = lerpf(uiHp, hp, 0.1)
@@ -257,16 +262,20 @@ func _update_player_fsm(delta: float) -> void:
 func _enter_attack() -> void:
 	action_finished = false
 	hit_targets.clear()
+	# Keep one speed for the entire combo, including the continuous sword effect.
+	if segment == 0:
+		comboAttackSpeed = attackSpeedMult
 	state = PlayerState.ATTACK
 	saved_action_speed = speed if segment == 0 else saved_action_speed
 	speed = 0.0
 	textureUseSpeed = false
-	playerTexture.speed_scale = 1.0
+	playerTexture.speed_scale = comboAttackSpeed
+	sword.speed_scale = comboAttackSpeed
 	player.position.y = 49
 	segmentAnimationID = segment + 1
 	playerTexture.play("attack%d" % segmentAnimationID)
 	playAudio("swing%d.mp3" % segmentAnimationID)
-	attack_sword_timer = 0.08 if segmentAnimationID == 1 else -1.0
+	attack_sword_timer = 0.08 / comboAttackSpeed if segmentAnimationID == 1 else -1.0
 
 func _enter_guard() -> void:
 	action_finished = false
