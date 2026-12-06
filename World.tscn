@@ -898,7 +898,8 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 0, 0, 1)
 
-[node name="Label" type="Label" parent="CanvasLayer/Control/GO" unique_id=846224822]
+[node name="GOS" type="Label" parent="CanvasLayer/Control/GO" unique_id=846224822]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

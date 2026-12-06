@@ -49,6 +49,7 @@ static var score: float = 0
 @onready var scorer: Label = $%Score
 @onready var layer: ColorRect = $%Layer
 @onready var golay: ColorRect = $%GO
+@onready var gos: Label = $%GOS
 @onready var hpbar: ProgressBar = $%HPBar
 @onready var hplabel: Label = $%HP
 @onready var diff: HSlider = $%Diff
@@ -209,6 +210,7 @@ func hurt(amount: float):
 	var total = amount / (1 + defense / 100)
 	hp -= total
 	if hp <= 0:
+		gos.text = "GameOver!\nScore: %d" % score
 		golay.show()
 		get_tree().paused = true
 func extreme():
