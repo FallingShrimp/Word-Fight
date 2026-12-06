@@ -849,8 +849,7 @@ label_settings = SubResource("LabelSettings_0ankp")
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
-text = "(Right click) Parry the RIGHT answer, and
-(Left click) shatter the WRONG answer!"
+text = "Tip"
 label_settings = SubResource("LabelSettings_am3no")
 
 [node name="GO" type="ColorRect" parent="CanvasLayer/Control" unique_id=1243468539]
