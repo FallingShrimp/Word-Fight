@@ -1,28 +1,28 @@
-E/hybrid:合成物,杂交植动物,混合动力车
-E/devote:专心于,把专用于,把献给
-E/devote ...to:专心,把用于,献身,致力
+E/hybrid:杂交植物,杂交动物,合成物,混合动力车
+E/devote:把……献给,把……专用于,专心于
+E/devote ... to:把……用于,献身于,致力于,专心于
 E/shortage:不足,短缺,缺少
-E/tackle:处理,应付局面,解决难题
+E/tackle:解决难题,应付局面,处理
 E/crisis:危机,紧急关头
-E/boost:使兴旺增长,使增长,提高,激励
-E/yield:产出出产作物,产生收益、效益等屈服,产量,让步
+E/boost:使增长,使兴旺,增长,提高,激励
+E/yield:产量,产出,出产,产生,屈服,让步
 E/convince:使相信,使确信,说服
-E/characteristic:品质典型的,特征,特点,独特的
-E/attain:得到,通常经过努力获得
+E/characteristic:特征,特点,品质,典型的,独特的
+E/attain:获得,得到
 E/conventional:习惯的,传统的
 E/pollinate:传粉,授粉
-E/assumption:假定,权利的获得,设定,责任的承担
+E/assumption:假定,设定,承担,获得
 E/intense:十分强烈的,激烈的,热切的
 E/overcome:克服,战胜,解决
-E/expand:发展业务,增加扩展,扩大
-E/output:产量,输出,输出量，输出
-E/estimate:估价,估算,估算估计,估计
+E/expand:扩大,增加,扩展,发展
+E/output:产量,输出,输出量
+E/estimate:估计,估价,估算
 E/domestic:国内的,家庭的,家用的,本国的
 E/consumption:消耗,消耗量,消费
-E/comprise:包含,包括,由组成
-E/be comprised of:包含,包括,由组成或构成
+E/comprise:包括,包含,由……组成
+E/be comprised of:包括,包含,由……组成,由……构成
 E/generate:产生,引起
-E/strain:动、植物的系,压力,品种,拉伤
+E/strain:品系,品种,拉伤,压力
 E/leisure:休闲,空闲,闲暇
 E/deep down:在内心深处,实际上,本质上
 E/soil:国土,土壤,泥土,领土
@@ -35,14 +35,14 @@ E/vision:影像,想象,视力,视野
 E/reality:事实,实际情况,现实
 E/salty:含盐的,咸的
 E/urban:城市的,城镇的,都市的
-E/bomb:对投炸弹,炸弹轰炸
+E/bomb:炸弹,轰炸,对……投炸弹
 E/tunnel:地下通道,地道,隧道
 E/extension:扩大,扩建部分,电话分机
-E/chemical:与化学有关的,化学品,化学的化学制品
+E/chemical:与化学有关的,化学的,化学制品,化学品
 E/wheat:小麦,小麦籽
 E/flavour:味道,特点,特色
 E/fertiliser:肥料
-E/nutritional:营养物的
+E/nutritional:营养的
 E/nutritious:有营养的,营养丰富的
 E/nutrition:滋养,营养
 E/alleviate:减轻,缓解
@@ -52,10 +52,10 @@ E/pesticide:杀虫剂,除害药物
 E/widespread:分布广的,广泛的,普遍的
 E/bacterium:细菌
 E/in turn:依次,相应地,转而,轮流
-E/digest:文摘,消化领会,领悟摘要
+E/digest:消化,领会,领悟,摘要,文摘
 E/essential:完全必要的,极其重要的
 E/mineral:矿物,矿物质
-E/alternative:可供选择的事物可供替代的,非传统的
+E/alternative:可供选择的事物,可供替代的,非传统的
 E/grocery:食品杂货,食品杂货店
 E/instance:事例,例子,实例
 E/for instance:例如,比如
@@ -63,183 +63,188 @@ E/depth:向下或向里的距离,深度
 E/root:根,根源,根茎,根部
 E/entirely:全部地,完全地,完整地
 E/aspect:层面,方面
-E/Vietnam:越南国家名
 E/LED:发光二极管
 E/DDT:滴滴涕（旧时尤用作农业杀虫剂）
-C/不使用化肥的:organic
+C/杂交植物:hybrid
+C/杂交动物:hybrid
+C/合成物:hybrid
+C/混合动力车:hybrid
+C/把……献给:devote
+C/把……专用于:devote
+C/专心于:devote,devote ... to
+C/把……用于:devote ... to
+C/献身于:devote ... to
+C/致力于:devote ... to
 C/不足:shortage
-C/与化学有关的:chemical
-C/专心:devote ...to
-C/专心于:devote
-C/习惯的:conventional
-C/事例:instance
-C/事实:reality
-C/产出出产作物:yield
-C/产生:generate
-C/产生收益、效益等屈服:yield
-C/产量:output,yield
-C/休闲:leisure
-C/传粉:pollinate
-C/传统的:conventional
-C/估价:estimate
-C/估算:estimate
-C/估算估计:estimate
-C/估计:estimate
-C/使兴旺增长:boost
+C/短缺:shortage
+C/缺少:shortage
+C/解决难题:tackle
+C/应付局面:tackle
+C/处理:tackle
+C/危机:crisis
+C/紧急关头:crisis
 C/使增长:boost
+C/使兴旺:boost
+C/增长:boost
+C/提高:boost
+C/激励:boost
+C/产量:yield,output
+C/产出:yield
+C/出产:yield
+C/产生:yield,generate
+C/屈服:yield
+C/让步:yield
 C/使相信:convince
 C/使确信:convince
-C/例如:for instance
-C/例子:instance
-C/依次:in turn
+C/说服:persuade,convince
+C/特征:property,characteristic
+C/特点:peculiarity,characteristic,flavour
+C/品质:characteristic
+C/典型的:characteristic
+C/独特的:characteristic
+C/获得:obtain,secure,attain,assumption
+C/得到:attain
+C/习惯的:conventional
+C/传统的:conventional
+C/传粉:pollinate
+C/授粉:pollinate
 C/假定:assumption
-C/克服:overcome
-C/全部地:entirely
-C/减轻:alleviate
-C/分布广的:widespread
-C/动、植物的系:strain
-C/包含:be comprised of,comprise
-C/包括:be comprised of,comprise
-C/化学品:chemical
-C/化学的化学制品:chemical
+C/设定:assumption
+C/承担:assumption
 C/十分强烈的:intense
-C/危机:crisis
+C/激烈的:intense
+C/热切的:intense
+C/克服:overcome
+C/战胜:defeat,overcome
+C/解决:overcome
+C/扩大:expand,extension
+C/增加:expand
+C/扩展:expand
+C/发展:expand
+C/输出:output
+C/输出量:output
+C/估计:estimate
+C/估价:estimate
+C/估算:estimate
+C/国内的:domestic
+C/家庭的:domestic
+C/家用的:domestic
+C/本国的:domestic
+C/消耗:consumption
+C/消耗量:consumption
+C/消费:consumption
+C/包括:comprise,be comprised of
+C/包含:comprise,be comprised of
+C/由……组成:comprise,be comprised of
+C/由……构成:be comprised of
+C/引起:generate
+C/品系:strain
+C/品种:strain
+C/拉伤:strain
 C/压力:strain
-C/发光二极管:LED
-C/发展业务:expand
-C/可供选择的事物可供替代的:alternative
-C/合成物:hybrid
+C/休闲:leisure
+C/空闲:leisure
+C/闲暇:leisure
+C/在内心深处:deep down
+C/实际上:deep down
+C/本质上:deep down
+C/国土:soil
+C/土壤:soil
+C/泥土:soil
+C/领土:territory,soil
 C/名人:celebrity
 C/名望:celebrity
 C/名流:celebrity
 C/名誉:celebrity
-C/向下或向里的距离:depth
-C/含盐的:salty
-C/味道:flavour
-C/咸的:salty
-C/品种:strain
-C/品质典型的:characteristic
-C/国内的:domestic
-C/国土:soil
-C/土壤:soil
-C/在内心深处:deep down
-C/地下通道:tunnel
-C/地道:tunnel
-C/城市的:urban
-C/城镇的:urban
-C/增加扩展:expand
-C/处理:tackle
-C/完全地:entirely
-C/完全必要的:essential
-C/完整地:entirely
-C/实例:instance
-C/实际上:deep down
-C/实际情况:reality
-C/家庭的:domestic
-C/家用的:domestic
-C/对投炸弹:bomb
-C/小麦:wheat
-C/小麦籽:wheat
-C/层面:aspect
 C/展望:envision
-C/广泛的:widespread
-C/应付局面:tackle
-C/引起:generate
-C/影像:vision
-C/得到:attain
-C/想象:envision,fantasy,vision
-C/战胜:defeat,overcome
-C/扩大:expand,extension
-C/扩建部分:extension
+C/想象:fantasy,envision,vision
+C/高粱:sorghum
+C/高粱米:sorghum
 C/扫帚:broom
 C/扫把:broom
-C/把专用于:devote
-C/把献给:devote
-C/把用于:devote ...to
-C/拉伤:strain
-C/授粉:pollinate
-C/提高:boost
-C/文摘:digest
-C/方面:aspect
-C/普遍的:widespread
+C/金雀花:broom
+C/谷物:grain
+C/谷粒:grain
+C/颗粒:grain
+C/影像:vision
+C/视力:vision
+C/视野:vision
+C/事实:reality
+C/实际情况:reality
+C/现实:reality
+C/含盐的:salty
+C/咸的:salty
+C/城市的:urban
+C/城镇的:urban
+C/都市的:urban
+C/炸弹:bomb
+C/轰炸:bomb
+C/对……投炸弹:bomb
+C/地下通道:tunnel
+C/地道:tunnel
+C/隧道:tunnel
+C/扩建部分:extension
+C/电话分机:extension
+C/与化学有关的:chemical
+C/化学的:chemical
+C/化学制品:chemical
+C/化学品:chemical
+C/小麦:wheat
+C/小麦籽:wheat
+C/味道:flavour
+C/特色:flavour
+C/肥料:fertiliser
+C/营养的:nutritional
+C/有营养的:nutritious
+C/营养丰富的:nutritious
+C/滋养:nutrition
+C/营养:nutrition
+C/减轻:alleviate
+C/缓解:alleviate
+C/贫困:poverty
+C/贫穷:poverty
+C/不使用化肥的:organic
 C/有机物的:organic
 C/有机的:organic
-C/有营养的:nutritious
-C/本国的:domestic
-C/本质上:deep down
 C/杀虫剂:pesticide
-C/杂交植动物:hybrid
-C/权利的获得:assumption
-C/极其重要的:essential,vital
+C/除害药物:pesticide
+C/分布广的:widespread
+C/广泛的:widespread
+C/普遍的:widespread
+C/细菌:bacterium
+C/依次:in turn
+C/相应地:in turn
+C/转而:in turn
+C/轮流:in turn
+C/消化:digest
+C/领会:digest
+C/领悟:digest
+C/摘要:digest
+C/文摘:digest
+C/完全必要的:essential
+C/极其重要的:vital,essential
+C/矿物:mineral
+C/矿物质:mineral
+C/可供选择的事物:alternative
+C/可供替代的:alternative
+C/非传统的:alternative
+C/食品杂货:grocery
+C/食品杂货店:grocery
+C/事例:instance
+C/例子:instance
+C/实例:instance
+C/例如:for instance
+C/比如:for instance
+C/向下或向里的距离:depth
+C/深度:depth
 C/根:root
 C/根源:root
 C/根茎:root
 C/根部:root
-C/比如:for instance
-C/泥土:soil
-C/消化领会:digest
-C/消耗:consumption
-C/消耗量:consumption
-C/消费:consumption
-C/深度:depth
-C/混合动力车:hybrid
-C/滋养:nutrition
+C/全部地:entirely
+C/完全地:entirely
+C/完整地:entirely
+C/层面:aspect
+C/方面:aspect
+C/发光二极管:LED
 C/滴滴涕（旧时尤用作农业杀虫剂）:DDT
-C/激励:boost
-C/激烈的:intense
-C/炸弹轰炸:bomb
-C/热切的:intense
-C/特征:characteristic,property
-C/特点:characteristic,flavour,peculiarity
-C/特色:flavour
-C/独特的:characteristic
-C/献身:devote ...to
-C/现实:reality
-C/由组成:comprise
-C/由组成或构成:be comprised of
-C/电话分机:extension
-C/相应地:in turn
-C/短缺:shortage
-C/矿物:mineral
-C/矿物质:mineral
-C/空闲:leisure
-C/紧急关头:crisis
-C/细菌:bacterium
-C/缓解:alleviate
-C/缺少:shortage
-C/肥料:fertiliser
-C/致力:devote ...to
-C/营养:nutrition
-C/营养丰富的:nutritious
-C/营养物的:nutritional
-C/视力:vision
-C/视野:vision
-C/解决:overcome
-C/解决难题:tackle
-C/让步:yield
-C/设定:assumption
-C/说服:convince,persuade
-C/谷物:grain
-C/谷粒:grain
-C/责任的承担:assumption
-C/贫困:poverty
-C/贫穷:poverty
-C/越南国家名:Vietnam
-C/转而:in turn
-C/轮流:in turn
-C/输出:output
-C/输出量，输出:output
-C/通常经过努力获得:attain
-C/都市的:urban
-C/金雀花:broom
-C/闲暇:leisure
-C/除害药物:pesticide
-C/隧道:tunnel
-C/非传统的:alternative
-C/领土:soil,territory
-C/领悟摘要:digest
-C/颗粒:grain
-C/食品杂货:grocery
-C/食品杂货店:grocery
-C/高粱:sorghum
-C/高粱米:sorghum

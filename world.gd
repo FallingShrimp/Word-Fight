@@ -246,6 +246,9 @@ func parryTest(body: Node):
 			effectShoot("Parry", parryer.global_position)
 			effectShoot("ParrySparks", parryer.global_position)
 			shake(0.3, 30)
+			get_tree().paused = true
+			await get_tree().create_timer(1.0 / 15).timeout
+			get_tree().paused = false
 			body.animator.play("hurt")
 			body.apply_central_impulse(Vector2(2000, 0))
 			body.kill(Enemy.DefenseType.PARRY, reward_hit(body, Enemy.DefenseType.PARRY))

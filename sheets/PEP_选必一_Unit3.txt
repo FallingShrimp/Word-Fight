@@ -1,248 +1,248 @@
-E/buffet:打来打去，自助餐,连续猛击
-E/cloth:一块布,布料,织物
-E/edge:刀刃使徐徐移动,给加边,边,边线,边缘
+E/buffet:连续猛击,打来打去,自助餐
+E/cloth:布,织物,布料
+E/edge:边,边缘,边线,刀刃,徐徐移动,给……加边
 E/valley:山谷,溪谷,谷
 E/vast:巨大的,庞大的,辽阔的
 E/glacier:冰川
 E/reindeer:驯鹿
 E/territory:地盘,版图,领土,领域
-E/ban:取缔禁令,明令禁止
-E/boundary:分界线,界展,边界
-E/cottage:小别墅,小屋,尤指村舍
+E/ban:明令禁止,取缔,禁令
+E/boundary:边界,界限,分界线
+E/cottage:小屋,村舍,小别墅
 E/visible:可见的,看得见的
 E/on the move:在移动中,在行进中
-E/accompany:伴随,尤指用钢琴为伴奏,陪伴,陪同
-E/adopt:采取,采用,采纳领养
+E/accompany:陪同,陪伴,伴随,为……伴奏
+E/adopt:采用,采取,采纳,领养
 E/sour:有酸味的,酸的
-E/set out:出发,启程,怀着目标开始工作
+E/set out:出发,启程,开始工作
 E/bless:祝福
-E/live off:以吃为生,依靠生活
+E/live off:依靠……生活,以吃……为生
 E/prohibition:禁令,禁止,阻止
-E/prohibit:尤指以法令禁止,阻止
+E/prohibit:禁止,阻止
 E/journalist:新闻工作者,新闻记者
-E/sneeze:喷嚏声,打喷嚏喷嚏
+E/sneeze:打喷嚏,喷嚏,喷嚏声
 E/teapot:茶壶
-E/label:标记,用标等标明,贴标签标签
-E/cream:乳脂奶油色的,奶油,淡黄色的
+E/label:用标签标明,贴标签,标签,标记
+E/cream:奶油,乳脂,奶油色的,淡黄色的
 E/leopard:豹
-E/stretch:ⅵ延伸,延续伸展,舒展
+E/stretch:延伸,延续,伸展,舒展
 E/rewarding:值得做的,有益的
 E/bush:灌木
-E/cycle:循环骑自行车,摩托车,自行车
+E/cycle:自行车,摩托车,循环,骑自行车
 E/corridor:狭长地带,走廊,过道,通道
-E/pedal:自行车等的脚镫子,踏板骑自行车,踩踏板
+E/pedal:脚蹬子,踏板,骑自行车,踩踏板
 E/fountain:人工喷泉,喷水池,喷泉
 E/route:路线,路途,途径
 E/ahead:向前,在前面,提前
-E/theme:主题思想,有特定主题的主题
+E/theme:有特定主题的,主题,主题思想
 E/theme park:主题乐园,主题公园
 E/roller coaster:过山车
 E/incredible:极大的,极好的,难以置信的
-E/appeal:上诉,上诉吸引力,呼吁,恳求,有吸引力,请求
+E/appeal:有吸引力,呼吁,恳求,上诉,吸引力,请求
 E/appeal to:上诉,呼吁,打动,有吸引力,有感染力
-E/pirate:海盗,盗版者盗印,窃用
+E/pirate:海盗,盗版者,盗印,窃用
 E/adorable:可爱的,讨人喜爱的
-E/wander:流浪闲逛,游荡,漫游走失,离散,走神,闲逛
+E/wander:游荡,闲逛,流浪,漫游,走失,离散,走神
 E/amusement:娱乐活动,愉悦
 E/amuse:使娱乐,提供消遣
 E/enormous:巨大的,极大的
 E/swing:使摆动,使突然转向,摇摆,转弯
-E/iron:烫平,熨斗用熨斗熨,铁,铁器,铸铁
+E/iron:铁,铁器,铸铁,熨斗,用熨斗熨,烫平
 E/fashion:时兴,时尚,流行款式
-E/rare:珍贵的,稀少的,肉半熟的
-E/steam:冒水汽,散发蒸汽,水蒸气,蒸汽,蒸汽动力蒸发
+E/rare:稀少的,珍贵的,半熟的
+E/steam:蒸汽,水蒸气,蒸汽动力,蒸发,散发蒸汽,冒水汽
 E/superb:卓越的,极佳的
 E/aquarium:养鱼缸,水族玻璃槽,水族馆
-E/up to:不多于,体力或智力上能胜任,直到,达到某数量、程度等
-E/polar:南极或北极的,磁极的,近极地的
+E/up to:达到,直到,不多于,能胜任
+E/polar:极地的,南极的,北极的,磁极的
 E/upside down:倒转,翻转,颠倒
 E/splendid:壮丽的,极佳的,雄伟的,非常好的
-E/display:展览,展览品显示,陈列
+E/display:展览,陈列,展览品,显示
 E/appetite:强烈欲望,胃口,食欲
 E/entertainment:娱乐,娱乐活动,招待,文娱节目
-E/column:专栏,书、报纸印刷页上的栏,柱形物
-E/Sami:萨米人居住在斯堪的纳维亚北部的拉普人
-E/Sarek National Park:萨勒克国家公园
-E/Sweden:瑞典国家名
-E/the:北极圈
-E/Rapa:拉帕河
-E/Siberian:西伯利亚人的西伯利亚人
-E/Dollywood:多莉山主题公园
-C/ⅵ延伸:stretch
-C/一块布:cloth
-C/上诉:appeal,appeal to
-C/上诉吸引力:appeal
-C/不多于:up to
-C/专栏:column
-C/主题乐园:theme park
-C/主题公园:theme park
-C/主题思想:theme
-C/书、报纸印刷页上的栏:column
-C/乳脂奶油色的:cream
-C/人工喷泉:fountain
-C/以吃为生:live off
-C/伴随:accompany
-C/体力或智力上能胜任:up to
-C/使娱乐:amuse
-C/使摆动:swing
-C/使突然转向:swing
-C/依靠生活:live off
-C/倒转:upside down
-C/值得做的:rewarding
-C/养鱼缸:aquarium
-C/冒水汽:steam
+E/column:栏,专栏,柱状物
+C/连续猛击:buffet
+C/打来打去:buffet
+C/自助餐:buffet
+C/布:cloth
+C/织物:cloth
+C/布料:cloth
+C/边:edge
+C/边缘:edge
+C/边线:edge
+C/刀刃:edge
+C/徐徐移动:edge
+C/给……加边:edge
+C/山谷:valley
+C/溪谷:valley
+C/谷:valley
+C/巨大的:vast,enormous
+C/庞大的:vast
+C/辽阔的:vast
 C/冰川:glacier
-C/出发:set out
-C/刀刃使徐徐移动:edge
+C/驯鹿:reindeer
+C/地盘:territory
+C/版图:territory
+C/领土:territory,soil
+C/领域:territory
+C/明令禁止:ban
+C/取缔:ban
+C/禁令:ban,prohibition
+C/边界:boundary
+C/界限:boundary
 C/分界线:boundary
-C/北极圈:the
-C/卓越的:superb
-C/南极或北极的:polar
-C/取缔禁令:ban
-C/可爱的:adorable
+C/小屋:cottage
+C/村舍:cottage
+C/小别墅:cottage
 C/可见的:visible
-C/向前:ahead
-C/启程:set out
-C/呼吁:appeal,appeal to
-C/喷嚏声:sneeze
-C/喷水池:fountain
-C/喷泉:fountain
-C/在前面:ahead
+C/看得见的:visible
 C/在移动中:on the move
 C/在行进中:on the move
-C/地盘:territory
-C/壮丽的:splendid
-C/多莉山主题公园:Dollywood
-C/奶油:cream
-C/娱乐:entertainment
-C/娱乐活动:amusement,entertainment
-C/小别墅:cottage
-C/小屋:cottage
-C/尤指以法令禁止:prohibit
-C/尤指村舍:cottage
-C/尤指用钢琴为伴奏:accompany
-C/展览:display
-C/展览品显示:display
-C/山谷:valley
-C/巨大的:enormous,vast
-C/布料:cloth
-C/庞大的:vast
-C/延续伸展:stretch
-C/强烈欲望:appetite
-C/循环骑自行车:cycle
-C/怀着目标开始工作:set out
-C/恳求:appeal
-C/愉悦:amusement
-C/打动:appeal to
-C/打喷嚏喷嚏:sneeze
-C/打来打去，自助餐:buffet
-C/拉帕河:Rapa
-C/招待:entertainment
-C/提供消遣:amuse
-C/提前:ahead
-C/摇摆:swing
-C/摩托车:cycle
-C/散发蒸汽:steam
-C/文娱节目:entertainment
+C/陪同:accompany
+C/陪伴:accompany
+C/伴随:accompany
+C/为……伴奏:accompany
+C/采用:adopt
+C/采取:adopt
+C/采纳:adopt
+C/领养:adopt
+C/有酸味的:sour
+C/酸的:sour
+C/出发:set out
+C/启程:set out
+C/开始工作:set out
+C/祝福:bless
+C/依靠……生活:live off
+C/以吃……为生:live off
+C/禁止:prohibition,prohibit
+C/阻止:prohibition,prohibit
 C/新闻工作者:journalist
 C/新闻记者:journalist
-C/时兴:fashion
-C/时尚:fashion
-C/明令禁止:ban
-C/有吸引力:appeal,appeal to
-C/有感染力:appeal to
-C/有特定主题的主题:theme
-C/有益的:rewarding
-C/有酸味的:sour
-C/极佳的:splendid,superb
-C/极大的:enormous,incredible
-C/极好的:incredible
-C/柱形物:column
-C/标记:label
-C/水族玻璃槽:aquarium
-C/水族馆:aquarium
-C/水蒸气:steam
-C/流浪闲逛:wander
-C/流行款式:fashion
-C/海盗:pirate
-C/淡黄色的:cream
-C/游荡:wander
-C/溪谷:valley
-C/漫游走失:wander
-C/灌木:bush
-C/烫平:iron
-C/熨斗用熨斗熨:iron
-C/版图:territory
-C/狭长地带:corridor
-C/珍贵的:rare
-C/瑞典国家名:Sweden
-C/用标等标明:label
-C/界展:boundary
-C/盗版者盗印:pirate
-C/直到:up to
-C/看得见的:visible
-C/磁极的:polar
-C/祝福:bless
-C/禁令:prohibition
-C/禁止:prohibition
-C/离散:wander
-C/稀少的:rare
-C/窃用:pirate
-C/织物:cloth
-C/给加边:edge
-C/翻转:upside down
-C/肉半熟的:rare
-C/胃口:appetite
-C/自行车:cycle
-C/自行车等的脚镫子:pedal
-C/舒展:stretch
+C/打喷嚏:sneeze
+C/喷嚏:sneeze
+C/喷嚏声:sneeze
 C/茶壶:teapot
-C/萨勒克国家公园:Sarek National Park
-C/萨米人居住在斯堪的纳维亚北部的拉普人:Sami
-C/蒸汽:steam
-C/蒸汽动力蒸发:steam
-C/西伯利亚人的西伯利亚人:Siberian
-C/讨人喜爱的:adorable
-C/请求:appeal
-C/谷:valley
+C/用标签标明:label
+C/贴标签:label
+C/标签:label
+C/标记:label
+C/奶油:cream
+C/乳脂:cream
+C/奶油色的:cream
+C/淡黄色的:cream
 C/豹:leopard
-C/贴标签标签:label
+C/延伸:stretch
+C/延续:stretch
+C/伸展:stretch
+C/舒展:stretch
+C/值得做的:rewarding
+C/有益的:rewarding
+C/灌木:bush
+C/自行车:cycle
+C/摩托车:cycle
+C/循环:cycle
+C/骑自行车:cycle,pedal
+C/狭长地带:corridor
 C/走廊:corridor
-C/走神:wander
+C/过道:corridor
+C/通道:corridor
+C/脚蹬子:pedal
+C/踏板:pedal
+C/踩踏板:pedal
+C/人工喷泉:fountain
+C/喷水池:fountain
+C/喷泉:fountain
 C/路线:route
 C/路途:route
-C/踏板骑自行车:pedal
-C/踩踏板:pedal
-C/转弯:swing
-C/边:edge
-C/边界:boundary
-C/边线:edge
-C/边缘:edge
-C/辽阔的:vast
-C/达到某数量、程度等:up to
-C/过山车:roller coaster
-C/过道:corridor
-C/近极地的:polar
-C/连续猛击:buffet
 C/途径:route
-C/通道:corridor
-C/酸的:sour
-C/采取:adopt
-C/采用:adopt
-C/采纳领养:adopt
+C/向前:ahead
+C/在前面:ahead
+C/提前:ahead
+C/有特定主题的:theme
+C/主题:theme
+C/主题思想:theme
+C/主题乐园:theme park
+C/主题公园:theme park
+C/过山车:roller coaster
+C/极大的:incredible,enormous
+C/极好的:incredible
+C/难以置信的:incredible
+C/有吸引力:appeal,appeal to
+C/呼吁:appeal,appeal to
+C/恳求:appeal
+C/上诉:appeal,appeal to
+C/吸引力:appeal
+C/请求:appeal
+C/打动:appeal to
+C/有感染力:appeal to
+C/海盗:pirate
+C/盗版者:pirate
+C/盗印:pirate
+C/窃用:pirate
+C/可爱的:adorable
+C/讨人喜爱的:adorable
+C/游荡:wander
+C/闲逛:wander
+C/流浪:wander
+C/漫游:wander
+C/走失:wander
+C/离散:wander
+C/走神:wander
+C/娱乐活动:amusement,entertainment
+C/愉悦:amusement
+C/使娱乐:amuse
+C/提供消遣:amuse
+C/使摆动:swing
+C/使突然转向:swing
+C/摇摆:swing
+C/转弯:swing
 C/铁:iron
 C/铁器:iron
 C/铸铁:iron
-C/闲逛:wander
-C/阻止:prohibit,prohibition
-C/陈列:display
-C/陪伴:accompany
-C/陪同:accompany
-C/难以置信的:incredible
+C/熨斗:iron
+C/用熨斗熨:iron
+C/烫平:iron
+C/时兴:fashion
+C/时尚:fashion
+C/流行款式:fashion
+C/稀少的:rare
+C/珍贵的:rare
+C/半熟的:rare
+C/蒸汽:steam
+C/水蒸气:steam
+C/蒸汽动力:steam
+C/蒸发:steam
+C/散发蒸汽:steam
+C/冒水汽:steam
+C/卓越的:superb
+C/极佳的:superb,splendid
+C/养鱼缸:aquarium
+C/水族玻璃槽:aquarium
+C/水族馆:aquarium
+C/达到:up to
+C/直到:up to
+C/不多于:up to
+C/能胜任:up to
+C/极地的:polar
+C/南极的:polar
+C/北极的:polar
+C/磁极的:polar
+C/倒转:upside down
+C/翻转:upside down
+C/颠倒:upside down
+C/壮丽的:splendid
 C/雄伟的:splendid
 C/非常好的:splendid
-C/领土:soil,territory
-C/领域:territory
-C/颠倒:upside down
+C/展览:display
+C/陈列:display
+C/展览品:display
+C/显示:display,reveal
+C/强烈欲望:appetite
+C/胃口:appetite
 C/食欲:appetite
-C/驯鹿:reindeer
+C/娱乐:entertainment
+C/招待:entertainment
+C/文娱节目:entertainment
+C/栏:column
+C/专栏:column
+C/柱状物:column

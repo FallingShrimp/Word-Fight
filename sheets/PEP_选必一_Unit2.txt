@@ -1,9 +1,10 @@
 E/phrase:短语,词组
 E/persuade:劝说,说服
-E/switch:交换使改变,改变,转变开关,转换,转换器
-E/switch off/on:关（电灯、机器等）,开（电灯、机器等）
+E/switch:转换,交换,改变,转变,开关,转换器
+E/switch off:关掉
+E/switch on:打开
 E/distant:心不在焉的,疏远的,远处的,遥远的
-E/secure:保护,可靠的,安全的,安心的,拴牢,牢固的获得
+E/secure:安全的,安心的,可靠的,牢固的,获得,拴牢,保护
 E/knob:旋钮,球形把手
 E/appliance:器具,电器
 E/remote:偏远的,远程的
@@ -11,44 +12,44 @@ E/remote control:遥控,遥控器
 E/air conditioner:空调机,空调设备
 E/automatic:自动的
 E/integrated:各部分密切协调的,综合的
-E/integrate:ⅵ使合并,成为一体
+E/integrate:合并,使合并,成为一体
 E/sensor:传感器,敏感元件
 E/efficient:效率高的,有功效的
 E/mode:方式,模式,风格
-E/routine:常规,日常的,正常顺序常规的
+E/routine:常规,正常顺序,常规的,日常的
 E/daily routine:日常生活
 E/preference:偏爱,爱好
-E/instant:片刻立即的,瞬间,速溶的,速食的
-E/command:命令,指令,控制,控制命令
+E/instant:瞬间,片刻,立即的,速食的,速溶的
+E/command:指令,命令,控制
 E/obey:服从,遵守
 E/warning:先兆,警告,警示
-E/constant:不变的常数,不断的,常量,重复的
+E/constant:不断的,重复的,不变的,常数,常量
 E/early on:在初期,早先
 E/abnormal:不正常的,反常的
 E/critical:严重的,关键的,批判性的
 E/cancer:毒瘤,癌,癌症
 E/potentially:可能地,潜在地
-E/potential:可能性,可能的,潜在的潜力
-E/leak:渗漏,漏,裂缝,透露,透露漏洞
+E/potential:可能的,潜在的,潜力,可能性
+E/leak:漏,渗漏,透露,漏洞,裂缝
 E/electrical:用电的,电的
 E/wiring:电线线路,线路系统
-E/wire:将连接到,电线,金属丝或线接通电源
+E/wire:电线,金属丝,接通电源,将……连接到
 E/detect:发现,查明
 E/relevant:有关的,有意义的
 E/catch fire:着火
 E/fantasy:幻想,想象
 E/innovation:创新,创造
-E/available:人有空的,可获得的,可购得的
+E/available:可获得的,可购得的,有空的
 E/in this sense:从这种（某种）意义上来讲
-E/nevertheless:不过,尽管如比,然而
-E/structure:体系系统安排,精心组织,结构
+E/nevertheless:尽管如此,不过,然而
+E/structure:结构,体系,系统安排,精心组织
 E/security:保护措施,安全工作
 E/crime:不法行为,犯罪活动
-E/combine:ⅵ使结合,混合
-E/nanobot:纳米机人
+E/combine:结合,使结合,混合
+E/nanobot:纳米机器人
 E/artificial:人工的,人造的,假的
-E/artificial intelligence [Al]:人工智能
-E/clone:以无性繁殖技术复制克隆动物或植物,克隆
+E/artificial intelligence:人工智能
+E/clone:克隆,以无性繁殖技术复制,克隆动物或植物
 E/predict:预料,预测,预言
 E/prediction:预测,预言
 E/forecast:预报,预测
@@ -59,7 +60,7 @@ E/cease:使停止,终止
 E/deceased:亡故的,已死的
 E/absence:不存在,缺乏,缺席
 E/rural:乡村的,农村的
-E/advocate:拥护提倡者,拥护者,提倡,支持,支持者
+E/advocate:提倡,支持,拥护,提倡者,支持者,拥护者
 E/emphasis:强调,重要性,重视
 E/luxury:奢华
 E/keep in touch (with...):与……保持联系,了解某课题或领域的情况
@@ -72,178 +73,183 @@ E/signpost:路标
 E/essay:文章
 E/accurate:准确的,精确的
 E/librarian:图书管理员,图书馆馆长
-E/Melbourne:墨尔本澳大利亚城市
-E/Christian:基督教徒基督教的
-E/the Amish:阿曼门诺派
-C/ⅵ使合并:integrate
-C/ⅵ使结合:combine
-C/不变的常数:constant
-C/不存在:absence
-C/不断的:constant
-C/不正常的:abnormal
-C/不法行为:crime
-C/不过:nevertheless
-C/与……保持联系:keep in touch (with...)
-C/严重的:critical
-C/乡村的:rural
-C/了解某课题或领域的情况:keep in touch (with...)
-C/事业:career
-C/亡故的:deceased
-C/交换使改变:switch
-C/人工智能:artificial intelligence [Al]
-C/人工的:artificial
-C/人有空的:available
-C/人造的:artificial
-C/从这种（某种）意义上来讲:in this sense
-C/以无性繁殖技术复制克隆动物或植物:clone
-C/传感器:sensor
-C/体系系统安排:structure
-C/使停止:cease
-C/保护:secure
-C/保护措施:security
-C/假的:artificial,fake
-C/偏爱:preference
-C/偏远的:remote
-C/先兆:warning
-C/克隆:clone
-C/关键的:critical
-C/关（电灯、机器等）:switch off/on
-C/农村的:rural
-C/准确的:accurate
-C/创新:innovation
-C/创造:innovation
-C/前景:prospect
+C/短语:phrase
+C/词组:phrase
 C/劝说:persuade
-C/占领:occupation
-C/反对:oppose,resistance
-C/反常的:abnormal
-C/反抗:resist
-C/发现:detect
-C/可能地:potentially
-C/可能性:potential,prospect
-C/可能的:potential
-C/可获得的:available
-C/可购得的:available
-C/可靠的:reliable,secure
-C/各部分密切协调的:integrated
-C/命令:command
-C/器具:appliance
-C/因此:hence
-C/图书管理员:librarian
-C/图书馆馆长:librarian
-C/在初期:early on
-C/基督教徒基督教的:Christian
-C/墨尔本澳大利亚城市:Melbourne
-C/奢华:luxury
-C/安全工作:security
+C/说服:persuade,convince
+C/转换:switch
+C/交换:switch
+C/改变:switch,vary
+C/转变:switch
+C/开关:switch
+C/转换器:switch
+C/关掉:switch off
+C/打开:switch on
+C/心不在焉的:distant
+C/疏远的:distant
+C/远处的:distant
+C/遥远的:distant
 C/安全的:secure
 C/安心的:secure
-C/将连接到:wire
-C/尽管如比:nevertheless
-C/已死的:deceased
-C/常规:routine
-C/常量:constant
-C/幻想:fantasy
-C/开（电灯、机器等）:switch off/on
-C/强调:emphasis
-C/心不在焉的:distant
-C/想象:envision,fantasy,vision
-C/成为一体:integrate
-C/批判性的:critical
-C/抗拒:resistance
-C/抵制:oppose,resist,resistance
-C/抵挡:resist
-C/拥护提倡者:advocate
-C/拥护者:advocate
+C/可靠的:secure,reliable
+C/牢固的:secure
+C/获得:obtain,secure,attain,assumption
 C/拴牢:secure
-C/指令:command
-C/控制:command
-C/控制命令:command
-C/提倡:advocate
-C/支持:advocate
-C/支持者:advocate
-C/改变:switch,vary
-C/效率高的:efficient
-C/敏感元件:sensor
-C/文章:essay
-C/方式:mode
+C/保护:secure
 C/旋钮:knob
-C/日常生活:daily routine
-C/日常的:routine
-C/早先:early on
-C/有关的:relevant
-C/有功效的:efficient
-C/有意义的:relevant
-C/服从:obey
-C/查明:detect
-C/模式:mode
-C/正常顺序常规的:routine
-C/段:paragraph
-C/段落:paragraph
-C/毒瘤:cancer
-C/混合:combine
-C/渗漏:leak
-C/漏:leak
-C/潜在地:potentially
-C/潜在的潜力:potential
-C/然而:nevertheless
-C/爱好:preference
-C/片刻立即的:instant
-C/牢固的获得:secure
-C/犯罪活动:crime
 C/球形把手:knob
-C/用电的:electrical
-C/由此:hence
+C/器具:appliance
 C/电器:appliance
-C/电的:electrical
-C/电线:wire
-C/电线线路:wiring
-C/疏远的:distant
-C/癌:cancer
-C/癌症:cancer
-C/着火:catch fire
-C/瞬间:instant
-C/短语:phrase
-C/空调机:air conditioner
-C/空调设备:air conditioner
-C/精心组织:structure
-C/精确的:accurate
-C/纳米机人:nanobot
-C/线路系统:wiring
-C/终止:cease
-C/结构:structure
-C/综合的:integrated
-C/缺乏:absence
-C/缺席:absence
-C/职业:career,occupation
-C/自动的:automatic
-C/裂缝:leak
-C/警告:warning
-C/警示:warning
-C/词组:phrase
-C/说服:convince,persuade
-C/路标:signpost
-C/转变开关:switch
-C/转换:switch
-C/转换器:switch
-C/远处的:distant
+C/偏远的:remote
 C/远程的:remote
-C/透露:leak
-C/透露漏洞:leak
-C/速溶的:instant
-C/速食的:instant
 C/遥控:remote control
 C/遥控器:remote control
-C/遥远的:distant
+C/空调机:air conditioner
+C/空调设备:air conditioner
+C/自动的:automatic
+C/各部分密切协调的:integrated
+C/综合的:integrated
+C/合并:integrate
+C/使合并:integrate
+C/成为一体:integrate
+C/传感器:sensor
+C/敏感元件:sensor
+C/效率高的:efficient
+C/有功效的:efficient
+C/方式:mode
+C/模式:mode
+C/风格:mode
+C/常规:routine
+C/正常顺序:routine
+C/常规的:routine
+C/日常的:routine
+C/日常生活:daily routine
+C/偏爱:preference
+C/爱好:preference
+C/瞬间:instant
+C/片刻:instant
+C/立即的:instant
+C/速食的:instant
+C/速溶的:instant
+C/指令:command
+C/命令:command
+C/控制:command
+C/服从:obey
 C/遵守:obey
+C/先兆:warning
+C/警告:warning
+C/警示:warning
+C/不断的:constant
 C/重复的:constant
+C/不变的:constant
+C/常数:constant
+C/常量:constant
+C/在初期:early on
+C/早先:early on
+C/不正常的:abnormal
+C/反常的:abnormal
+C/严重的:critical
+C/关键的:critical
+C/批判性的:critical
+C/毒瘤:cancer
+C/癌:cancer
+C/癌症:cancer
+C/可能地:potentially
+C/潜在地:potentially
+C/可能的:potential
+C/潜在的:potential
+C/潜力:potential
+C/可能性:potential,prospect
+C/漏:leak
+C/渗漏:leak
+C/透露:leak
+C/漏洞:leak
+C/裂缝:leak
+C/用电的:electrical
+C/电的:electrical
+C/电线线路:wiring
+C/线路系统:wiring
+C/电线:wire
+C/金属丝:wire
+C/接通电源:wire
+C/将……连接到:wire
+C/发现:detect
+C/查明:detect
+C/有关的:relevant
+C/有意义的:relevant
+C/着火:catch fire
+C/幻想:fantasy
+C/想象:fantasy,envision,vision
+C/创新:innovation
+C/创造:innovation
+C/可获得的:available
+C/可购得的:available
+C/有空的:available
+C/从这种（某种）意义上来讲:in this sense
+C/尽管如此:nevertheless
+C/不过:nevertheless
+C/然而:nevertheless
+C/结构:structure
+C/体系:structure
+C/系统安排:structure
+C/精心组织:structure
+C/保护措施:security
+C/安全工作:security
+C/不法行为:crime
+C/犯罪活动:crime
+C/结合:combine
+C/使结合:combine
+C/混合:combine
+C/纳米机器人:nanobot
+C/人工的:artificial
+C/人造的:artificial
+C/假的:artificial,fake
+C/人工智能:artificial intelligence
+C/克隆:clone
+C/以无性繁殖技术复制:clone
+C/克隆动物或植物:clone
+C/预料:predict
+C/预测:predict,prediction,forecast
+C/预言:predict,prediction
+C/预报:forecast
+C/占领:occupation
+C/职业:occupation,career
+C/反对:oppose,resistance
+C/抵制:oppose,resist,resistance
+C/阻挠:oppose
+C/因此:hence
+C/由此:hence
+C/使停止:cease
+C/终止:cease
+C/亡故的:deceased
+C/已死的:deceased
+C/不存在:absence
+C/缺乏:absence
+C/缺席:absence
+C/乡村的:rural
+C/农村的:rural
+C/提倡:advocate
+C/支持:advocate
+C/拥护:advocate
+C/提倡者:advocate
+C/支持者:advocate
+C/拥护者:advocate
+C/强调:emphasis
 C/重要性:emphasis
 C/重视:emphasis
-C/金属丝或线接通电源:wire
-C/阻挠:oppose
-C/阿曼门诺派:the Amish
-C/预报:forecast
-C/预料:predict
-C/预测:forecast,predict,prediction
-C/预言:predict,prediction
-C/风格:mode
+C/奢华:luxury
+C/与……保持联系:keep in touch (with...)
+C/了解某课题或领域的情况:keep in touch (with...)
+C/事业:career
+C/前景:prospect
+C/反抗:resist
+C/抵挡:resist
+C/抗拒:resistance
+C/段:paragraph
+C/段落:paragraph
+C/路标:signpost
+C/文章:essay
+C/准确的:accurate
+C/精确的:accurate
+C/图书管理员:librarian
+C/图书馆馆长:librarian

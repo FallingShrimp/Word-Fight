@@ -1,0 +1,1443 @@
+{
+  "reviewed_units": 5,
+  "reviewed_english_entries_before": 368,
+  "scope": "All E entries read manually; C indexes rebuilt from corrected meanings. Retained technical abbreviations SARS/LED/DDT, removed names/places and appendix cultural proper nouns.",
+  "changes": [
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "artemisinin",
+      "new_word": "artemisinin",
+      "old": "[药]青蒿素",
+      "new": [
+        "青蒿素"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "commit",
+      "new_word": "commit",
+      "old": "保证某个人、机构等忠于,全心全意投入工作、活动等,承诺",
+      "new": [
+        "承诺",
+        "保证",
+        "忠于",
+        "全心全意投入"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "commit oneself to do",
+      "new_word": "commit oneself to do",
+      "old": "保证做某事、遵守协议或安排等,承诺",
+      "new": [
+        "承诺做某事",
+        "保证做某事"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "academy",
+      "new_word": "academy",
+      "old": "专科院校,学会,艺术、文学、科学等的研究院",
+      "new": [
+        "研究院",
+        "学会",
+        "专科院校"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "objective",
+      "new_word": "objective",
+      "old": "目标,目的客观的",
+      "new": [
+        "目标",
+        "目的",
+        "客观的"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "extract",
+      "new_word": "extract",
+      "old": "提取物,提炼,摘录,摘录提取,用力拔出",
+      "new": [
+        "提取物",
+        "摘录",
+        "提取",
+        "提炼",
+        "拔出"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "boil",
+      "new_word": "boil",
+      "old": "使沸腾,沸点,烧开沸腾,煮开",
+      "new": [
+        "沸腾",
+        "使沸腾",
+        "煮开",
+        "烧开",
+        "沸点"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "liquid",
+      "new_word": "liquid",
+      "old": "液体液体的,液态的",
+      "new": [
+        "液体",
+        "液体的",
+        "液态的"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "obtain",
+      "new_word": "obtain",
+      "old": "尤指经努力获得,流行,羸得规章、习俗等存在",
+      "new": [
+        "获得",
+        "赢得",
+        "存在",
+        "流行"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "acknowledge",
+      "new_word": "acknowledge",
+      "old": "公开感谢,承认属实、权威等",
+      "new": [
+        "承认",
+        "公开感谢"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "defeat",
+      "new_word": "defeat",
+      "old": "失败,战胜,挫败击败",
+      "new": [
+        "失败",
+        "挫败",
+        "击败",
+        "战胜"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "scientific",
+      "new_word": "scientific",
+      "old": "关于科学的,科学上的",
+      "new": [
+        "科学的",
+        "关于科学的"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "conclusion",
+      "new_word": "conclusion",
+      "old": "推,结论",
+      "new": [
+        "结论",
+        "推论"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "flow",
+      "new_word": "flow",
+      "old": "供应ⅵ流,流,流动,流畅",
+      "new": [
+        "流",
+        "流动",
+        "流畅",
+        "供应"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "chart",
+      "new_word": "chart",
+      "old": "制订计划,图表记录",
+      "new": [
+        "图表",
+        "记录",
+        "制订计划"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "found",
+      "new_word": "found",
+      "old": "创建,建立,把建立在",
+      "new": [
+        "创建",
+        "建立",
+        "把……建立在"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "patent",
+      "new_word": "patent",
+      "old": "专利,专利证书,受专利保护的,获得专利有专利的",
+      "new": [
+        "专利",
+        "专利证书",
+        "获得专利",
+        "有专利的",
+        "受专利保护的"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "institute",
+      "new_word": "institute",
+      "old": "教育、专业等机构,机构建筑",
+      "new": [
+        "机构",
+        "机构建筑"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "encounter",
+      "new_word": "encounter",
+      "old": "偶然碰到,遇到邂逅,遭遇",
+      "new": [
+        "偶然碰到",
+        "遇到",
+        "邂逅",
+        "遭遇"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "sum",
+      "new_word": "sum",
+      "old": "总和,总数,总结,概括金额,款项",
+      "new": [
+        "总结",
+        "概括",
+        "金额",
+        "款项",
+        "总数",
+        "总和"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "draft",
+      "new_word": "draft",
+      "old": "草拟,草案起草,草稿",
+      "new": [
+        "草稿",
+        "草案",
+        "起草",
+        "草拟"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "Nobel",
+      "action": "removed proper name/place/culture-specific appendix entry",
+      "old": "诺贝尔奖"
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "Alexander",
+      "action": "removed proper name/place/culture-specific appendix entry",
+      "old": "亚历山大弗莱明"
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "Albert",
+      "action": "removed proper name/place/culture-specific appendix entry",
+      "old": "阿尔伯特爱因斯坦"
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "Hitler",
+      "action": "removed proper name/place/culture-specific appendix entry",
+      "old": "希特勒"
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "Elon",
+      "action": "removed proper name/place/culture-specific appendix entry",
+      "old": "埃隆马斯克"
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "Florence",
+      "action": "removed proper name/place/culture-specific appendix entry",
+      "old": "弗洛伦斯南丁格尔"
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "Switzerland",
+      "action": "removed proper name/place/culture-specific appendix entry",
+      "old": "瑞士国家名"
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "Swiss",
+      "action": "removed proper name/place/culture-specific appendix entry",
+      "old": "瑞士的瑞士人"
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "Isaac",
+      "action": "removed proper name/place/culture-specific appendix entry",
+      "old": "艾萨克牛顿"
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "Jewish",
+      "action": "removed proper name/place/culture-specific appendix entry",
+      "old": "犹太人的,犹太教的"
+    },
+    {
+      "file": "PEP_选必一_Unit1.txt",
+      "word": "Princeton",
+      "action": "removed proper name/place/culture-specific appendix entry",
+      "old": "普林斯顿（美国城市）"
+    },
+    {
+      "file": "PEP_选必一_Unit2.txt",
+      "word": "switch",
+      "new_word": "switch",
+      "old": "交换使改变,改变,转变开关,转换,转换器",
+      "new": [
+        "转换",
+        "交换",
+        "改变",
+        "转变",
+        "开关",
+        "转换器"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit2.txt",
+      "word": "switch off/on",
+      "action": "split opposite meanings into two phrases"
+    },
+    {
+      "file": "PEP_选必一_Unit2.txt",
+      "word": "secure",
+      "new_word": "secure",
+      "old": "保护,可靠的,安全的,安心的,拴牢,牢固的获得",
+      "new": [
+        "安全的",
+        "安心的",
+        "可靠的",
+        "牢固的",
+        "获得",
+        "拴牢",
+        "保护"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit2.txt",
+      "word": "integrate",
+      "new_word": "integrate",
+      "old": "ⅵ使合并,成为一体",
+      "new": [
+        "合并",
+        "使合并",
+        "成为一体"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit2.txt",
+      "word": "routine",
+      "new_word": "routine",
+      "old": "常规,日常的,正常顺序常规的",
+      "new": [
+        "常规",
+        "正常顺序",
+        "常规的",
+        "日常的"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit2.txt",
+      "word": "instant",
+      "new_word": "instant",
+      "old": "片刻立即的,瞬间,速溶的,速食的",
+      "new": [
+        "瞬间",
+        "片刻",
+        "立即的",
+        "速食的",
+        "速溶的"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit2.txt",
+      "word": "command",
+      "new_word": "command",
+      "old": "命令,指令,控制,控制命令",
+      "new": [
+        "指令",
+        "命令",
+        "控制"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit2.txt",
+      "word": "constant",
+      "new_word": "constant",
+      "old": "不变的常数,不断的,常量,重复的",
+      "new": [
+        "不断的",
+        "重复的",
+        "不变的",
+        "常数",
+        "常量"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit2.txt",
+      "word": "potential",
+      "new_word": "potential",
+      "old": "可能性,可能的,潜在的潜力",
+      "new": [
+        "可能的",
+        "潜在的",
+        "潜力",
+        "可能性"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit2.txt",
+      "word": "leak",
+      "new_word": "leak",
+      "old": "渗漏,漏,裂缝,透露,透露漏洞",
+      "new": [
+        "漏",
+        "渗漏",
+        "透露",
+        "漏洞",
+        "裂缝"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit2.txt",
+      "word": "wire",
+      "new_word": "wire",
+      "old": "将连接到,电线,金属丝或线接通电源",
+      "new": [
+        "电线",
+        "金属丝",
+        "接通电源",
+        "将……连接到"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit2.txt",
+      "word": "available",
+      "new_word": "available",
+      "old": "人有空的,可获得的,可购得的",
+      "new": [
+        "可获得的",
+        "可购得的",
+        "有空的"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit2.txt",
+      "word": "nevertheless",
+      "new_word": "nevertheless",
+      "old": "不过,尽管如比,然而",
+      "new": [
+        "尽管如此",
+        "不过",
+        "然而"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit2.txt",
+      "word": "structure",
+      "new_word": "structure",
+      "old": "体系系统安排,精心组织,结构",
+      "new": [
+        "结构",
+        "体系",
+        "系统安排",
+        "精心组织"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit2.txt",
+      "word": "combine",
+      "new_word": "combine",
+      "old": "ⅵ使结合,混合",
+      "new": [
+        "结合",
+        "使结合",
+        "混合"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit2.txt",
+      "word": "nanobot",
+      "new_word": "nanobot",
+      "old": "纳米机人",
+      "new": [
+        "纳米机器人"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit2.txt",
+      "word": "artificial intelligence [Al]",
+      "new_word": "artificial intelligence",
+      "old": "人工智能",
+      "new": [
+        "人工智能"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit2.txt",
+      "word": "clone",
+      "new_word": "clone",
+      "old": "以无性繁殖技术复制克隆动物或植物,克隆",
+      "new": [
+        "克隆",
+        "以无性繁殖技术复制",
+        "克隆动物或植物"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit2.txt",
+      "word": "advocate",
+      "new_word": "advocate",
+      "old": "拥护提倡者,拥护者,提倡,支持,支持者",
+      "new": [
+        "提倡",
+        "支持",
+        "拥护",
+        "提倡者",
+        "支持者",
+        "拥护者"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit2.txt",
+      "word": "Melbourne",
+      "action": "removed proper name/place/culture-specific appendix entry",
+      "old": "墨尔本澳大利亚城市"
+    },
+    {
+      "file": "PEP_选必一_Unit2.txt",
+      "word": "Christian",
+      "action": "removed proper name/place/culture-specific appendix entry",
+      "old": "基督教徒基督教的"
+    },
+    {
+      "file": "PEP_选必一_Unit2.txt",
+      "word": "the Amish",
+      "action": "removed proper name/place/culture-specific appendix entry",
+      "old": "阿曼门诺派"
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "buffet",
+      "new_word": "buffet",
+      "old": "打来打去，自助餐,连续猛击",
+      "new": [
+        "连续猛击",
+        "打来打去",
+        "自助餐"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "cloth",
+      "new_word": "cloth",
+      "old": "一块布,布料,织物",
+      "new": [
+        "布",
+        "织物",
+        "布料"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "edge",
+      "new_word": "edge",
+      "old": "刀刃使徐徐移动,给加边,边,边线,边缘",
+      "new": [
+        "边",
+        "边缘",
+        "边线",
+        "刀刃",
+        "徐徐移动",
+        "给……加边"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "ban",
+      "new_word": "ban",
+      "old": "取缔禁令,明令禁止",
+      "new": [
+        "明令禁止",
+        "取缔",
+        "禁令"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "boundary",
+      "new_word": "boundary",
+      "old": "分界线,界展,边界",
+      "new": [
+        "边界",
+        "界限",
+        "分界线"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "cottage",
+      "new_word": "cottage",
+      "old": "小别墅,小屋,尤指村舍",
+      "new": [
+        "小屋",
+        "村舍",
+        "小别墅"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "accompany",
+      "new_word": "accompany",
+      "old": "伴随,尤指用钢琴为伴奏,陪伴,陪同",
+      "new": [
+        "陪同",
+        "陪伴",
+        "伴随",
+        "为……伴奏"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "adopt",
+      "new_word": "adopt",
+      "old": "采取,采用,采纳领养",
+      "new": [
+        "采用",
+        "采取",
+        "采纳",
+        "领养"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "set out",
+      "new_word": "set out",
+      "old": "出发,启程,怀着目标开始工作",
+      "new": [
+        "出发",
+        "启程",
+        "开始工作"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "live off",
+      "new_word": "live off",
+      "old": "以吃为生,依靠生活",
+      "new": [
+        "依靠……生活",
+        "以吃……为生"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "prohibit",
+      "new_word": "prohibit",
+      "old": "尤指以法令禁止,阻止",
+      "new": [
+        "禁止",
+        "阻止"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "sneeze",
+      "new_word": "sneeze",
+      "old": "喷嚏声,打喷嚏喷嚏",
+      "new": [
+        "打喷嚏",
+        "喷嚏",
+        "喷嚏声"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "label",
+      "new_word": "label",
+      "old": "标记,用标等标明,贴标签标签",
+      "new": [
+        "用标签标明",
+        "贴标签",
+        "标签",
+        "标记"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "cream",
+      "new_word": "cream",
+      "old": "乳脂奶油色的,奶油,淡黄色的",
+      "new": [
+        "奶油",
+        "乳脂",
+        "奶油色的",
+        "淡黄色的"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "stretch",
+      "new_word": "stretch",
+      "old": "ⅵ延伸,延续伸展,舒展",
+      "new": [
+        "延伸",
+        "延续",
+        "伸展",
+        "舒展"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "cycle",
+      "new_word": "cycle",
+      "old": "循环骑自行车,摩托车,自行车",
+      "new": [
+        "自行车",
+        "摩托车",
+        "循环",
+        "骑自行车"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "pedal",
+      "new_word": "pedal",
+      "old": "自行车等的脚镫子,踏板骑自行车,踩踏板",
+      "new": [
+        "脚蹬子",
+        "踏板",
+        "骑自行车",
+        "踩踏板"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "theme",
+      "new_word": "theme",
+      "old": "主题思想,有特定主题的主题",
+      "new": [
+        "有特定主题的",
+        "主题",
+        "主题思想"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "appeal",
+      "new_word": "appeal",
+      "old": "上诉,上诉吸引力,呼吁,恳求,有吸引力,请求",
+      "new": [
+        "有吸引力",
+        "呼吁",
+        "恳求",
+        "上诉",
+        "吸引力",
+        "请求"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "pirate",
+      "new_word": "pirate",
+      "old": "海盗,盗版者盗印,窃用",
+      "new": [
+        "海盗",
+        "盗版者",
+        "盗印",
+        "窃用"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "wander",
+      "new_word": "wander",
+      "old": "流浪闲逛,游荡,漫游走失,离散,走神,闲逛",
+      "new": [
+        "游荡",
+        "闲逛",
+        "流浪",
+        "漫游",
+        "走失",
+        "离散",
+        "走神"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "iron",
+      "new_word": "iron",
+      "old": "烫平,熨斗用熨斗熨,铁,铁器,铸铁",
+      "new": [
+        "铁",
+        "铁器",
+        "铸铁",
+        "熨斗",
+        "用熨斗熨",
+        "烫平"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "rare",
+      "new_word": "rare",
+      "old": "珍贵的,稀少的,肉半熟的",
+      "new": [
+        "稀少的",
+        "珍贵的",
+        "半熟的"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "steam",
+      "new_word": "steam",
+      "old": "冒水汽,散发蒸汽,水蒸气,蒸汽,蒸汽动力蒸发",
+      "new": [
+        "蒸汽",
+        "水蒸气",
+        "蒸汽动力",
+        "蒸发",
+        "散发蒸汽",
+        "冒水汽"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "up to",
+      "new_word": "up to",
+      "old": "不多于,体力或智力上能胜任,直到,达到某数量、程度等",
+      "new": [
+        "达到",
+        "直到",
+        "不多于",
+        "能胜任"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "polar",
+      "new_word": "polar",
+      "old": "南极或北极的,磁极的,近极地的",
+      "new": [
+        "极地的",
+        "南极的",
+        "北极的",
+        "磁极的"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "display",
+      "new_word": "display",
+      "old": "展览,展览品显示,陈列",
+      "new": [
+        "展览",
+        "陈列",
+        "展览品",
+        "显示"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "column",
+      "new_word": "column",
+      "old": "专栏,书、报纸印刷页上的栏,柱形物",
+      "new": [
+        "栏",
+        "专栏",
+        "柱状物"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "Sami",
+      "action": "removed proper name/place/culture-specific appendix entry",
+      "old": "萨米人居住在斯堪的纳维亚北部的拉普人"
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "Sarek National Park",
+      "action": "removed proper name/place/culture-specific appendix entry",
+      "old": "萨勒克国家公园"
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "Sweden",
+      "action": "removed proper name/place/culture-specific appendix entry",
+      "old": "瑞典国家名"
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "the",
+      "action": "removed proper name/place/culture-specific appendix entry",
+      "old": "北极圈"
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "Rapa",
+      "action": "removed proper name/place/culture-specific appendix entry",
+      "old": "拉帕河"
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "Siberian",
+      "action": "removed proper name/place/culture-specific appendix entry",
+      "old": "西伯利亚人的西伯利亚人"
+    },
+    {
+      "file": "PEP_选必一_Unit3.txt",
+      "word": "Dollywood",
+      "action": "removed proper name/place/culture-specific appendix entry",
+      "old": "多莉山主题公园"
+    },
+    {
+      "file": "PEP_选必一_Unit4.txt",
+      "word": "vary",
+      "new_word": "vary",
+      "old": "ⅵ根据情况变化,改变",
+      "new": [
+        "变化",
+        "改变"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit4.txt",
+      "word": "approve",
+      "new_word": "approve",
+      "old": "同意批准,赞成,通过",
+      "new": [
+        "赞成",
+        "同意",
+        "批准",
+        "通过"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit4.txt",
+      "word": "witness",
+      "new_word": "witness",
+      "old": "当场看到,目击,见证目击者,证人",
+      "new": [
+        "当场看到",
+        "目击",
+        "见证",
+        "目击者",
+        "证人"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit4.txt",
+      "word": "interpret",
+      "new_word": "interpret",
+      "old": "把理解解释为口译",
+      "new": [
+        "把……理解为",
+        "把……解释为",
+        "口译"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit4.txt",
+      "word": "differ",
+      "new_word": "differ",
+      "old": "ⅵ相异,不同于",
+      "new": [
+        "相异",
+        "不同于"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit4.txt",
+      "word": "by comparison (",
+      "new_word": "by comparison",
+      "old": "与相比较",
+      "new": [
+        "与……相比较"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit4.txt",
+      "word": "favour",
+      "new_word": "favour",
+      "old": "恩惠,有利于帮助,赞同,较喜欢,选择",
+      "new": [
+        "较喜欢",
+        "选择",
+        "有利于",
+        "帮助",
+        "恩惠",
+        "赞同"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit4.txt",
+      "word": "bow",
+      "new_word": "bow",
+      "old": "点头低头弓,蝴蝶结,鞠躬",
+      "new": [
+        "鞠躬",
+        "点头",
+        "低头",
+        "弓",
+        "蝴蝶结"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit4.txt",
+      "word": "anger",
+      "new_word": "anger",
+      "old": "怒气使生气,愤怒,激怒",
+      "new": [
+        "愤怒",
+        "怒气",
+        "使生气",
+        "激怒"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit4.txt",
+      "word": "twin",
+      "new_word": "twin",
+      "old": "双胞胎之,双胞胎之一的,孪生之一的孪生之一",
+      "new": [
+        "双胞胎之一的",
+        "孪生之一的",
+        "双胞胎之一"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit4.txt",
+      "word": "slump",
+      "new_word": "slump",
+      "old": "ⅵ垂头弯腰地走或坐等",
+      "new": [
+        "垂头弯腰地走",
+        "垂头弯腰地坐"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit4.txt",
+      "word": "pose",
+      "new_word": "pose",
+      "old": "为画像、拍照等摆的姿势摆好姿势造成威胁、问题等,故作姿态",
+      "new": [
+        "故作姿态",
+        "姿势",
+        "摆好姿势",
+        "造成"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit4.txt",
+      "word": "bend",
+      "new_word": "bend",
+      "old": "使弯曲,倾斜,偏向",
+      "new": [
+        "弯曲",
+        "使弯曲",
+        "倾斜",
+        "偏向"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit4.txt",
+      "word": "tick",
+      "new_word": "tick",
+      "old": "给试卷、问题等打钩号钟表发出嘀嗒声钩号",
+      "new": [
+        "打钩号",
+        "发出嘀嗒声",
+        "钩号"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit4.txt",
+      "word": "lower",
+      "new_word": "lower",
+      "old": "下方的,减少下面的,把放低,较少的,降低",
+      "new": [
+        "把……放低",
+        "降低",
+        "减少",
+        "下面的",
+        "下方的",
+        "较少的"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit4.txt",
+      "word": "stare",
+      "new_word": "stare",
+      "old": "ⅵ盯着看,凝视凝视",
+      "new": [
+        "盯着看",
+        "凝视"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit4.txt",
+      "word": "ashamed",
+      "new_word": "ashamed",
+      "old": "惭愧,羞愧",
+      "new": [
+        "羞愧的",
+        "惭愧的"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit4.txt",
+      "word": "call on (",
+      "new_word": "call on",
+      "old": "正式邀请,短暂地访问,要求某人讲话等",
+      "new": [
+        "短暂地访问",
+        "要求某人讲话",
+        "正式邀请"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit4.txt",
+      "word": "bother",
+      "new_word": "bother",
+      "old": "不便,因操心麻烦,费心,麻烦",
+      "new": [
+        "费心",
+        "麻烦",
+        "因……操心",
+        "不便"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit4.txt",
+      "word": "conflict",
+      "new_word": "conflict",
+      "old": "冲突冲突,抵触,矛盾",
+      "new": [
+        "矛盾",
+        "冲突",
+        "抵触"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit4.txt",
+      "word": "adjust",
+      "new_word": "adjust",
+      "old": "使习惯,调整,调节适应",
+      "new": [
+        "调整",
+        "调节",
+        "适应",
+        "使习惯"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit4.txt",
+      "word": "react",
+      "new_word": "react",
+      "old": "回应,对起反应,对食物等有不良反应",
+      "new": [
+        "对……起反应",
+        "回应",
+        "有不良反应"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit4.txt",
+      "word": "tone",
+      "new_word": "tone",
+      "old": "日吻,腔调,语气",
+      "new": [
+        "语气",
+        "腔调",
+        "口吻"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit4.txt",
+      "word": "Brazil",
+      "action": "removed proper name/place/culture-specific appendix entry",
+      "old": "巴西国家名"
+    },
+    {
+      "file": "PEP_选必一_Unit4.txt",
+      "word": "Bulgaria",
+      "action": "removed proper name/place/culture-specific appendix entry",
+      "old": "保加利亚国家名"
+    },
+    {
+      "file": "PEP_选必一_Unit4.txt",
+      "word": "Albania",
+      "action": "removed proper name/place/culture-specific appendix entry",
+      "old": "阿尔巴尼亚国家名"
+    },
+    {
+      "file": "PEP_选必一_Unit5.txt",
+      "word": "hybrid",
+      "new_word": "hybrid",
+      "old": "合成物,杂交植动物,混合动力车",
+      "new": [
+        "杂交植物",
+        "杂交动物",
+        "合成物",
+        "混合动力车"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit5.txt",
+      "word": "devote",
+      "new_word": "devote",
+      "old": "专心于,把专用于,把献给",
+      "new": [
+        "把……献给",
+        "把……专用于",
+        "专心于"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit5.txt",
+      "word": "devote ...to",
+      "new_word": "devote ... to",
+      "old": "专心,把用于,献身,致力",
+      "new": [
+        "把……用于",
+        "献身于",
+        "致力于",
+        "专心于"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit5.txt",
+      "word": "tackle",
+      "new_word": "tackle",
+      "old": "处理,应付局面,解决难题",
+      "new": [
+        "解决难题",
+        "应付局面",
+        "处理"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit5.txt",
+      "word": "boost",
+      "new_word": "boost",
+      "old": "使兴旺增长,使增长,提高,激励",
+      "new": [
+        "使增长",
+        "使兴旺",
+        "增长",
+        "提高",
+        "激励"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit5.txt",
+      "word": "yield",
+      "new_word": "yield",
+      "old": "产出出产作物,产生收益、效益等屈服,产量,让步",
+      "new": [
+        "产量",
+        "产出",
+        "出产",
+        "产生",
+        "屈服",
+        "让步"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit5.txt",
+      "word": "characteristic",
+      "new_word": "characteristic",
+      "old": "品质典型的,特征,特点,独特的",
+      "new": [
+        "特征",
+        "特点",
+        "品质",
+        "典型的",
+        "独特的"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit5.txt",
+      "word": "attain",
+      "new_word": "attain",
+      "old": "得到,通常经过努力获得",
+      "new": [
+        "获得",
+        "得到"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit5.txt",
+      "word": "assumption",
+      "new_word": "assumption",
+      "old": "假定,权利的获得,设定,责任的承担",
+      "new": [
+        "假定",
+        "设定",
+        "承担",
+        "获得"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit5.txt",
+      "word": "expand",
+      "new_word": "expand",
+      "old": "发展业务,增加扩展,扩大",
+      "new": [
+        "扩大",
+        "增加",
+        "扩展",
+        "发展"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit5.txt",
+      "word": "output",
+      "new_word": "output",
+      "old": "产量,输出,输出量，输出",
+      "new": [
+        "产量",
+        "输出",
+        "输出量"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit5.txt",
+      "word": "estimate",
+      "new_word": "estimate",
+      "old": "估价,估算,估算估计,估计",
+      "new": [
+        "估计",
+        "估价",
+        "估算"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit5.txt",
+      "word": "comprise",
+      "new_word": "comprise",
+      "old": "包含,包括,由组成",
+      "new": [
+        "包括",
+        "包含",
+        "由……组成"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit5.txt",
+      "word": "be comprised of",
+      "new_word": "be comprised of",
+      "old": "包含,包括,由组成或构成",
+      "new": [
+        "包括",
+        "包含",
+        "由……组成",
+        "由……构成"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit5.txt",
+      "word": "strain",
+      "new_word": "strain",
+      "old": "动、植物的系,压力,品种,拉伤",
+      "new": [
+        "品系",
+        "品种",
+        "拉伤",
+        "压力"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit5.txt",
+      "word": "bomb",
+      "new_word": "bomb",
+      "old": "对投炸弹,炸弹轰炸",
+      "new": [
+        "炸弹",
+        "轰炸",
+        "对……投炸弹"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit5.txt",
+      "word": "chemical",
+      "new_word": "chemical",
+      "old": "与化学有关的,化学品,化学的化学制品",
+      "new": [
+        "与化学有关的",
+        "化学的",
+        "化学制品",
+        "化学品"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit5.txt",
+      "word": "nutritional",
+      "new_word": "nutritional",
+      "old": "营养物的",
+      "new": [
+        "营养的"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit5.txt",
+      "word": "digest",
+      "new_word": "digest",
+      "old": "文摘,消化领会,领悟摘要",
+      "new": [
+        "消化",
+        "领会",
+        "领悟",
+        "摘要",
+        "文摘"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit5.txt",
+      "word": "alternative",
+      "new_word": "alternative",
+      "old": "可供选择的事物可供替代的,非传统的",
+      "new": [
+        "可供选择的事物",
+        "可供替代的",
+        "非传统的"
+      ]
+    },
+    {
+      "file": "PEP_选必一_Unit5.txt",
+      "word": "Vietnam",
+      "action": "removed proper name/place/culture-specific appendix entry",
+      "old": "越南国家名"
+    }
+  ]
+}
