@@ -71,6 +71,8 @@
 [ext_resource type="Texture2D" uid="uid://bhid2b3u0en02" path="res://player/attack/sword/Effect_HoHoYee_AttackB7.png" id="67_qhemt"]
 [ext_resource type="Texture2D" uid="uid://cqmdjp01ttk7b" path="res://player/attack/sword/Effect_HoHoYee_AttackC0.png" id="68_78tn5"]
 [ext_resource type="Texture2D" uid="uid://bytgb4vahiv3x" path="res://player/attack/sword/Effect_HoHoYee_AttackC1.png" id="69_gjihl"]
+[ext_resource type="Texture2D" uid="uid://dpgiw4bmf6kh1" path="res://tiles/start.png" id="79_am3no"]
+[ext_resource type="Theme" uid="uid://5exo85n82b2i" path="res://main.tres" id="80_6687g"]
 [ext_resource type="Texture2D" uid="uid://b6d1iipkkelj0" path="res://player/attack/sword/Effect_HoHoYee_AttackC22.png" id="90_w3162"]
 [ext_resource type="Texture2D" uid="uid://dppluvviavea2" path="res://player/attack/sword/Effect_HoHoYee_AttackC23.png" id="91_7buta"]
 [ext_resource type="Texture2D" uid="uid://64e1rbov5n5v" path="res://player/attack/sword/Effect_HoHoYee_AttackC24.png" id="92_sn7kk"]
@@ -614,6 +616,29 @@ font_color = Color(1, 1, 1, 0.4)
 [sub_resource type="LabelSettings" id="LabelSettings_fotg4"]
 font_size = 200
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6687g"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s6h7x"]
+content_margin_left = 40.0
+content_margin_top = 40.0
+content_margin_right = 40.0
+content_margin_bottom = 40.0
+bg_color = Color(0, 0, 0, 0.5)
+border_width_left = 15
+border_width_top = 15
+border_width_right = 15
+border_width_bottom = 15
+border_color = Color(1, 1, 1, 1)
+border_blend = true
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_qy5g7"]
+font_size = 30
+
 [node name="World" type="Node2D" unique_id=237944942]
 script = ExtResource("1_2dftf")
 metadata/_edit_horizontal_guides_ = [0.0]
@@ -748,6 +773,7 @@ unique_name_in_owner = true
 position = Vector2(281, -93)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1448363800]
+process_mode = 3
 layer = 2
 
 [node name="Control" type="Control" parent="CanvasLayer" unique_id=2018648755]
@@ -887,3 +913,86 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "GAME OVER"
 label_settings = SubResource("LabelSettings_fotg4")
+
+[node name="Starter" type="Control" parent="CanvasLayer" unique_id=1521491592]
+unique_name_in_owner = true
+z_index = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Starter" unique_id=1257600166]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6687g")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Starter/PanelContainer" unique_id=1305072607]
+modulate = Color(1, 1, 1, 0.35000002)
+layout_mode = 2
+texture = ExtResource("79_am3no")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Control" type="Control" parent="CanvasLayer/Starter/PanelContainer" unique_id=228784416]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Starter/PanelContainer/Control" unique_id=1453927079]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -69.0
+offset_right = 122.0
+grow_vertical = 0
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_bottom = 100
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Starter/PanelContainer/Control/MarginContainer" unique_id=2085860968]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_s6h7x")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Starter/PanelContainer/Control/MarginContainer/PanelContainer" unique_id=2063518100]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Starter/PanelContainer/Control/MarginContainer/PanelContainer/VBoxContainer" unique_id=1373372307]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="CanvasLayer/Starter/PanelContainer/Control/MarginContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=81100943]
+layout_mode = 2
+text = "Difficulty:"
+label_settings = SubResource("LabelSettings_qy5g7")
+
+[node name="Diff" type="HSlider" parent="CanvasLayer/Starter/PanelContainer/Control/MarginContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1038473588]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme = ExtResource("80_6687g")
+min_value = 1.0
+max_value = 5.0
+value = 1.0
+scrollable = false
+tick_count = 5
+ticks_on_borders = true
+
+[node name="StartBtn" type="Button" parent="CanvasLayer/Starter/PanelContainer/Control/MarginContainer/PanelContainer/VBoxContainer" unique_id=601113668]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("80_6687g")
+text = "Start"
+
+[node name="StartBtn2" type="Button" parent="CanvasLayer/Starter/PanelContainer/Control/MarginContainer/PanelContainer/VBoxContainer" unique_id=1128474863]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("80_6687g")
+text = "Import Sheet"

@@ -22,6 +22,7 @@ const SEGMENTHITBOX = {
 	}
 }
 const SCOREPERSECOND = 100
+static var instance: WorldManager
 static var attractor: Node2D
 static var speed: float = 1
 static var scoreMult: float = 1
@@ -50,7 +51,10 @@ static var score: float = 0
 @onready var golay: ColorRect = $%GO
 @onready var hpbar: ProgressBar = $%HPBar
 @onready var hplabel: Label = $%HP
+@onready var diff: HSlider = $%Diff
+@onready var startBtn: Button = $%StartBtn
 @onready var tiper: Label = $%Tiper
+@onready var starter: Control = $%Starter
 var state: PlayerState = PlayerState.RUN
 var dasherMat: ShaderMaterial
 var segment = 0
@@ -75,6 +79,7 @@ var firstMissGuard := false
 var missedThisWave := false
 var wavePerfect := true
 var waveStarted := false
+var useSheet: String
 static var doubleScoreWaves := 0
 var spawnTick = 0
 var input_buffer := {"attack": 0.0, "parry": 0.0, "dash": 0.0, "jump": 0.0}
@@ -82,10 +87,12 @@ var dash_timer := 0.0
 var dash_visual_timer := 0.0
 var attack_sword_timer := -1.0
 var saved_action_speed := 1.0
+var difficulty: float = 1
 var action_finished := false
 var hit_targets: Array[int] = []
 func _ready() -> void:
 	if Engine.is_editor_hint(): return
+	instance = self
 	doubleScoreWaves = 0
 	attractor = $%Attractor
 	dasherMat = dasher.material
@@ -93,8 +100,17 @@ func _ready() -> void:
 	playerTexture.animation_finished.connect(func(): action_finished = true)
 	attackBox.body_entered.connect(attackTest)
 	hurtbox.body_entered.connect(parryTest)
-	parser.parseFile("res://sheets/PEP_选必一.txt")
-	parser.words.erase(&"")
+	var f = FileAccess.open("res://sheets/PEP_选必一.txt", FileAccess.ModeFlags.READ)
+	useSheet = f.get_as_text()
+	get_tree().paused = true
+	startBtn.pressed.connect(
+		func():
+			parser.parseText(useSheet)
+			parser.words.erase(&"")
+			difficulty = diff.value
+			starter.hide()
+			get_tree().paused = false
+	)
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint(): return
 	tick += delta
@@ -115,7 +131,7 @@ func _physics_process(delta: float) -> void:
 				if enemy is Enemy:
 					if enemy.position.x < getViewrect().position.x:
 						if not enemy.killing:
-							miss_enemy(randf_range(10, 20))
+							miss_enemy(easeDifficulty(randf_range(15, 30)))
 						enemy.queue_free()
 		else:
 			if waveStarted:
@@ -125,14 +141,16 @@ func _physics_process(delta: float) -> void:
 			waveStarted = true
 			wavePerfect = true
 			missedThisWave = false
-			generateQuestion("【%s】", parser.words.keys().pick_random(), 4)
-	speed += 0.05 * delta
+			generateQuestion("【%s】", parser.words.keys().pick_random(), randi_range(2, 6))
+	speed += easeDifficulty(0.05) * delta
 	uiHp = lerpf(uiHp, hp, 0.1)
 	hpbar.max_value = maxHp
 	hpbar.value = uiHp
 	var uiprogress = hp / maxHp
 	hplabel.text = "%.1f%%" % (uiprogress * 100)
 	layer.modulate.a = 1 - uiprogress
+func easeDifficulty(sample: float):
+	return sqrt(difficulty) * sample
 func generateQuestion(template: String, word: StringName, answerCount: int):
 	questionLabel.text = template % word
 	var quest = parser.words[word]
@@ -363,7 +381,7 @@ func shake(duration: float, indensity: float):
 		await get_tree().process_frame
 		camera.offset = Vector2.from_angle(randf_range(-1, 1) * TAU) * randf_range(0, indensity)
 static func getScore(mult: float):
-	score += SCOREPERSECOND * speed * mult * scoreMult * (2.0 if doubleScoreWaves > 0 else 1.0)
+	score += instance.easeDifficulty(SCOREPERSECOND * speed * mult * scoreMult * (2.0 if doubleScoreWaves > 0 else 1.0))
 
 # Reward IDs 0-3 retain the original rewards. New upgrades are 4-11.
 func grant_reward(id: int) -> String:

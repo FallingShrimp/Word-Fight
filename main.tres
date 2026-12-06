@@ -1,0 +1,76 @@
+[gd_resource type="Theme" format=3 uid="uid://5exo85n82b2i"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ci82a"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_24q3n"]
+content_margin_left = 30.0
+content_margin_top = 10.0
+content_margin_right = 30.0
+content_margin_bottom = 10.0
+bg_color = Color(0.31, 0.31, 0.31, 1)
+skew = Vector2(0.4, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vmmo2"]
+content_margin_left = 30.0
+content_margin_top = 10.0
+content_margin_right = 30.0
+content_margin_bottom = 10.0
+bg_color = Color(0.41, 0.41, 0.41, 1)
+skew = Vector2(0.4, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ci82a"]
+content_margin_left = 30.0
+content_margin_top = 10.0
+content_margin_right = 30.0
+content_margin_bottom = 10.0
+bg_color = Color(0.2106334, 0.2106334, 0.2106334, 1)
+skew = Vector2(0.4, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ru1r"]
+content_margin_left = 30.0
+content_margin_top = 10.0
+content_margin_right = 30.0
+content_margin_bottom = 10.0
+bg_color = Color(0.41, 0.41, 0.41, 1)
+skew = Vector2(0.4, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t1uk1"]
+bg_color = Color(0.513153, 0.513153, 0.513153, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oblph"]
+bg_color = Color(0.63, 0.63, 0.63, 1)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_v11j8"]
+color = Color(0.09664047, 0.09664047, 0.09664047, 1)
+thickness = 10
+
+[resource]
+Button/font_sizes/font_size = 50
+Button/styles/focus = SubResource("StyleBoxEmpty_ci82a")
+Button/styles/hover = SubResource("StyleBoxFlat_24q3n")
+Button/styles/hover_pressed = SubResource("StyleBoxFlat_vmmo2")
+Button/styles/normal = SubResource("StyleBoxFlat_ci82a")
+Button/styles/pressed = SubResource("StyleBoxFlat_0ru1r")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_t1uk1")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_oblph")
+HSlider/styles/slider = SubResource("StyleBoxLine_v11j8")
