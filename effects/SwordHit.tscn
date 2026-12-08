@@ -50,4 +50,5 @@ process_material = SubResource("ParticleProcessMaterial_jibiu")
 
 [node name="Audio" type="AudioStreamPlayer2D" parent="." unique_id=1810138400]
 unique_name_in_owner = true
+process_mode = 3
 stream = ExtResource("1_proyy")

@@ -436,7 +436,7 @@ func grant_reward(id: int) -> String:
 			return "防御+20"
 		1:
 			scoreMult += 0.08
-			return "分数加成+8%"
+			return "伤害+8%"
 		2:
 			hp = minf(hp + 15, maxHp)
 			return "恢复15点HP"
@@ -448,38 +448,41 @@ func grant_reward(id: int) -> String:
 			return "完美格挡时恢复3点HP"
 		5:
 			thirdHitBonus += 0.20
-			return "普攻第三段获得的分数+20%"
+			return "普攻第三段伤害+20%"
 		6:
 			shields += 1
-			return "获得护盾，抵挡一次伤害"
+			return "获得一个护盾"
 		7:
 			dashHitBonus += 0.30
-			return "冲刺后的第一次攻击获得的分数+30%"
+			return "冲刺后的攻击伤害+30%"
 		8:
 			cleanWaveReward = true
 			cleanWaves = 0
-			return "每三次无伤通过波次，获得1个额外奖励"
+			return "每三次无伤通过波次，获得1个额外加成"
 		9:
 			firstMissGuard = true
-			return "每波首次受伤的伤害-50%"
+			return "每波首次受到的伤害-50%"
 		10:
 			maxHp += 10
 			hp = minf(hp + 10, maxHp)
 			return "生命上限+10"
 		11:
 			doubleScoreWaves += 3
-			return "接下来的3波中获得的分数+100%"
+			return "接下来的3波中伤害+100%"
 		12:
 			speed /= 1.4
-			scoreMult += 0.4
+			scoreMult *= 1.4
 			return "速度-40%但得分+40%"
 	return ""
 
 func roll_reward() -> String:
 	# Basic rewards are common; double score is rare. Do not roll owned one-time upgrades.
-	var pool: Array[int] = [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 10, 10, 11, 12, 12]
+	var pool: Array[int] = [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 7, 7, 10, 10, 11, 12, 12]
 	if not cleanWaveReward: pool.append(8)
 	if not firstMissGuard: pool.append(9)
+	if shields == 0:
+		pool.append(6)
+		pool.append(6)
 	return grant_reward(pool.pick_random())
 
 func finish_wave() -> void:

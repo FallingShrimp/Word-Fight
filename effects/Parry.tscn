@@ -96,5 +96,6 @@ libraries/ = SubResource("AnimationLibrary_4l6vx")
 autoplay = &"spawn"
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=94364366]
+process_mode = 3
 stream = ExtResource("8_w4tia")
 autoplay = true
