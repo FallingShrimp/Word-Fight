@@ -969,7 +969,7 @@ theme_override_constants/separation = 10
 
 [node name="Label" type="Label" parent="CanvasLayer/Starter/PanelContainer/Control/MarginContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=81100943]
 layout_mode = 2
-text = "Difficulty:"
+text = "难度"
 label_settings = SubResource("LabelSettings_qy5g7")
 
 [node name="Diff" type="HSlider" parent="CanvasLayer/Starter/PanelContainer/Control/MarginContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1038473588]
@@ -996,4 +996,4 @@ text = "Start"
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("80_6687g")
-text = "Import Sheet"
+text = "导入词表"

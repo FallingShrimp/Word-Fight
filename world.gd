@@ -108,7 +108,7 @@ func _ready() -> void:
 	var f = FileAccess.open("res://sheets/PEP_选必一.txt", FileAccess.ModeFlags.READ)
 	useSheet = f.get_as_text()
 	sheetDialog = FileDialog.new()
-	sheetDialog.title = "Choose a word sheet"
+	sheetDialog.title = "导入词表"
 	sheetDialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
 	sheetDialog.access = FileDialog.ACCESS_FILESYSTEM
 	sheetDialog.filters = PackedStringArray(["*.txt ; Word sheets", "* ; All files"])
@@ -117,7 +117,7 @@ func _ready() -> void:
 	sheetDialog.file_selected.connect(_import_sheet)
 	importBtn.pressed.connect(func(): sheetDialog.popup_centered_ratio(0.7))
 	sheetError = AcceptDialog.new()
-	sheetError.title = "Could not load sheet"
+	sheetError.title = "词表加载失败"
 	sheetError.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(sheetError)
 	get_tree().paused = true
@@ -127,12 +127,12 @@ func _ready() -> void:
 			parser.parseText(useSheet, sheetBasePath)
 			parser.words.erase(&"")
 			if parser.words.is_empty():
-				_show_sheet_error("This sheet has no words. Please choose another file.")
+				_show_sheet_error("该词表为空")
 				return
 			for word in parser.words.values():
 				for child in word.childrens:
 					if not parser.words.has(child):
-						_show_sheet_error("A word is missing: " + str(child))
+						_show_sheet_error("缺少【%s】的条目" % child)
 						return
 			difficulty = diff.value
 			starter.hide()
@@ -164,7 +164,7 @@ func _physics_process(delta: float) -> void:
 			if waveStarted:
 				finish_wave()
 			else:
-				tiper.text = "Choose the right answer!"
+				tiper.text = "斩碎错误答案，格挡正确答案"
 			waveStarted = true
 			wavePerfect = true
 			missedThisWave = false
@@ -205,7 +205,7 @@ func generateQuestion(template: String, word: StringName, answerCount: int):
 func hurt(amount: float):
 	if shields > 0:
 		shields -= 1
-		tiper.text = "Shield used. No damage!"
+		tiper.text = "护盾已破碎"
 		return
 	var total = amount / (1 + defense / 100)
 	hp -= total
@@ -398,12 +398,12 @@ func playAudio(fn: StringName):
 	voice.finished.connect(voice.queue_free)
 	voice.play()
 func effectShoot(nam: StringName, pos: Vector2, rot: float = 0, scal: Vector2 = Vector2.ONE):
-	var instance = (load("res://effects/%s.tscn" % nam) as PackedScene).instantiate() as Node2D
-	instance.position = pos
-	instance.rotation = rot
-	instance.scale = scal
-	add_child(instance)
-	return instance
+	var eff = (load("res://effects/%s.tscn" % nam) as PackedScene).instantiate() as Node2D
+	eff.position = pos
+	eff.rotation = rot
+	eff.scale = scal
+	add_child(eff)
+	return eff
 func getViewrect() -> Rect2:
 	var tran = get_canvas_transform()
 	return Rect2(-tran.get_origin() / tran.get_scale(), get_viewport_rect().size / tran.get_scale())
@@ -419,43 +419,43 @@ static func getScore(mult: float):
 func grant_reward(id: int) -> String:
 	match id:
 		0:
-			defense += 10
-			return "+10 defense"
+			defense += 20
+			return "防御+20"
 		1:
 			scoreMult += 0.08
-			return "+8% score"
+			return "分数加成+8%"
 		2:
 			hp = minf(hp + 15, maxHp)
-			return "+15 HP"
+			return "恢复15点HP"
 		3:
-			attackSpeedMult += 0.15
-			return "+15% attack speed"
+			attackSpeedMult += 0.1
+			return "攻击速度+10%"
 		4:
 			parryHeal += 3
-			return "Perfect parrying heals +3 HP"
+			return "完美格挡时恢复3点HP"
 		5:
 			thirdHitBonus += 0.20
-			return "Third hits give +20% score"
+			return "普攻第三段获得的分数+20%"
 		6:
 			shields += 1
-			return "One shield to stop the next hit"
+			return "获得护盾，抵挡一次伤害"
 		7:
 			dashHitBonus += 0.30
-			return "First hit after a dash: +30% score"
+			return "冲刺后的第一次攻击获得的分数+30%"
 		8:
 			cleanWaveReward = true
 			cleanWaves = 0
-			return "3 perfect waves give an extra reward"
+			return "每三次无伤通过波次，获得1个额外奖励"
 		9:
 			firstMissGuard = true
-			return "Take half damage when first miss in each wave"
+			return "每波首次受伤的伤害-50%"
 		10:
 			maxHp += 10
 			hp = minf(hp + 10, maxHp)
-			return "+10 max HP"
+			return "生命上限+10"
 		11:
 			doubleScoreWaves += 3
-			return "Double score for the next 3 waves"
+			return "接下来的3波中获得的分数+100%"
 	return ""
 
 func roll_reward() -> String:
@@ -474,9 +474,13 @@ func finish_wave() -> void:
 		if cleanWaves >= 3:
 			cleanWaves = 0
 			extra = true
-	var message := "Wave cleared! " + roll_reward()
-	if extra: message += "\nExtra reward! " + roll_reward()
-	tiper.text = message
+	var reward_count := randi_range(1, maxi(1, roundi(difficulty)))
+	var rewards: Array[String] = []
+	for i in range(reward_count):
+		rewards.append(roll_reward())
+	if extra:
+		rewards.append(roll_reward())
+	tiper.text = "Wave cleared! %d reward(s):\n%s" % [rewards.size(), "\n".join(rewards)]
 
 func reward_hit(body: Enemy, by: Enemy.DefenseType) -> float:
 	if body.killing: return 0.0
@@ -484,16 +488,17 @@ func reward_hit(body: Enemy, by: Enemy.DefenseType) -> float:
 		wavePerfect = false
 		if by == Enemy.DefenseType.ATTACK: dashBonusReady = false
 		return 0.0
-	var bonus := 1.0
+	var hit_score_mult := 1.0
 	if by == Enemy.DefenseType.PARRY:
 		hp = minf(maxHp, hp + parryHeal)
 	elif by == Enemy.DefenseType.ATTACK:
-		if segmentAnimationID == 3: bonus += thirdHitBonus
+		hit_score_mult = [1.0, 1.5, 2.0][clampi(segmentAnimationID - 1, 0, 2)]
+		if segmentAnimationID == 3: hit_score_mult += thirdHitBonus
 		if dashBonusReady:
-			bonus += dashHitBonus
+			hit_score_mult += dashHitBonus
 			dashBonusReady = false
 	# Freeze the value before Enemy's delayed death; attack sets global speed to zero.
-	return SCOREPERSECOND * maxf(saved_action_speed, 1.0) * 10 * scoreMult * bonus * (2.0 if doubleScoreWaves > 0 else 1.0)
+	return SCOREPERSECOND * maxf(saved_action_speed, 1.0) * 10 * scoreMult * hit_score_mult * (2.0 if doubleScoreWaves > 0 else 1.0)
 
 func miss_enemy(amount: float) -> void:
 	wavePerfect = false
