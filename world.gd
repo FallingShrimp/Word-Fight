@@ -36,6 +36,7 @@ static var score: float = 0
 @onready var trail: GPUParticles2D = $%Trail
 @onready var sword: AnimatedSprite2D = $%AttackSword
 @onready var hurtbox: Area2D = $%HurtBox
+@onready var hurtShape: CollisionShape2D = $%HurtBox/CollisionShape2D
 @onready var jumper: AnimationPlayer = $%Jumper
 @onready var audio: AudioStreamPlayer2D = $%Audio
 @onready var extremeAnimator: AnimationPlayer = $%ExtrameAnimator
@@ -223,7 +224,7 @@ func attackTest(body: Node):
 			hit_targets.append(body.get_instance_id())
 			effectShoot("SwordHit", body.position)
 			body.apply_central_impulse(Vector2(2000, 0))
-			body.animator.play("hurt")
+			body.playHurt()
 			shake(0.2, 20)
 			extreme()
 			for i in randi_range(1, 3):
@@ -251,7 +252,7 @@ func parryTest(body: Node):
 			get_tree().paused = true
 			await get_tree().create_timer(1.0 / 15).timeout
 			get_tree().paused = false
-			body.animator.play("hurt")
+			body.playHurt()
 			body.apply_central_impulse(Vector2(2000, 0))
 			body.kill(Enemy.DefenseType.PARRY, reward_hit(body, Enemy.DefenseType.PARRY))
 			await body.animator.animation_finished
@@ -340,6 +341,7 @@ func _enter_attack() -> void:
 func _enter_guard() -> void:
 	action_finished = false
 	hit_targets.clear()
+	hurtShape.set_deferred("disabled", false)
 	playerTexture.speed_scale = 1.0
 	state = PlayerState.PARRY
 	saved_action_speed = speed
@@ -355,6 +357,7 @@ func _enter_dash() -> void:
 	dashBonusReady = true
 	var interrupted_state: PlayerState = state
 	state = PlayerState.DASH
+	hurtShape.set_deferred("disabled", true)
 	# Interrupting an action restores its normal pose and speed before applying dash.
 	if interrupted_state == PlayerState.ATTACK || interrupted_state == PlayerState.PARRY:
 		speed = saved_action_speed
@@ -376,6 +379,7 @@ func _enter_dash() -> void:
 func _finish_action() -> void:
 	if state == PlayerState.ATTACK || state == PlayerState.PARRY:
 		speed = saved_action_speed
+	hurtShape.set_deferred("disabled", true)
 	textureUseSpeed = true
 	segment = 0
 	attack_sword_timer = -1.0
@@ -397,6 +401,11 @@ func playAudio(fn: StringName):
 	audio.get_parent().add_child(voice)
 	voice.finished.connect(voice.queue_free)
 	voice.play()
+func scorePop(amount: float) -> void:
+	var pop := (load("res://effects/score_pop.tscn") as PackedScene).instantiate() as Node2D
+	pop.position = playerTexture.global_position + Vector2(40, -20)
+	pop.setPopText("%d" % amount)
+	add_child(pop)
 func effectShoot(nam: StringName, pos: Vector2, rot: float = 0, scal: Vector2 = Vector2.ONE):
 	var eff = (load("res://effects/%s.tscn" % nam) as PackedScene).instantiate() as Node2D
 	eff.position = pos
@@ -413,7 +422,11 @@ func shake(duration: float, indensity: float):
 		await get_tree().process_frame
 		camera.offset = Vector2.from_angle(randf_range(-1, 1) * TAU) * randf_range(0, indensity)
 static func getScore(mult: float):
-	score += instance.easeDifficulty(SCOREPERSECOND * speed * mult * scoreMult * (2.0 if doubleScoreWaves > 0 else 1.0))
+	addScore(instance.easeDifficulty(SCOREPERSECOND * speed * mult * scoreMult * (2.0 if doubleScoreWaves > 0 else 1.0)))
+static func addScore(amount: float) -> void:
+	if amount <= 0.0: return
+	score += amount
+	instance.scorePop(amount)
 
 # Reward IDs 0-3 retain the original rewards. New upgrades are 4-11.
 func grant_reward(id: int) -> String:
@@ -456,11 +469,15 @@ func grant_reward(id: int) -> String:
 		11:
 			doubleScoreWaves += 3
 			return "接下来的3波中获得的分数+100%"
+		12:
+			speed /= 1.4
+			scoreMult += 0.4
+			return "速度-40%但得分+40%"
 	return ""
 
 func roll_reward() -> String:
 	# Basic rewards are common; double score is rare. Do not roll owned one-time upgrades.
-	var pool: Array[int] = [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 10, 10, 11]
+	var pool: Array[int] = [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 10, 10, 11, 12, 12]
 	if not cleanWaveReward: pool.append(8)
 	if not firstMissGuard: pool.append(9)
 	return grant_reward(pool.pick_random())
@@ -491,6 +508,7 @@ func reward_hit(body: Enemy, by: Enemy.DefenseType) -> float:
 	var hit_score_mult := 1.0
 	if by == Enemy.DefenseType.PARRY:
 		hp = minf(maxHp, hp + parryHeal)
+		hit_score_mult = 4.0
 	elif by == Enemy.DefenseType.ATTACK:
 		hit_score_mult = [1.0, 1.5, 2.0][clampi(segmentAnimationID - 1, 0, 2)]
 		if segmentAnimationID == 3: hit_score_mult += thirdHitBonus

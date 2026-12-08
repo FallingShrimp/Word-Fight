@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b2ukjpao3m30x"]
+
+[ext_resource type="Script" uid="uid://bq7xk2mvfe4tj" path="res://effects/score_pop.gd" id="1_pop"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_pop"]
+font_size = 200
+font_color = Color(1, 0.85, 0.2, 1)
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[node name="ScorePop" type="Node2D" unique_id=723140596]
+script = ExtResource("1_pop")
+
+[node name="Text" type="Label" parent="." unique_id=1183047652]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(100, 30)
+text = "100"
+label_settings = SubResource("LabelSettings_pop")
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -752,6 +752,7 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player/HurtBox" unique_id=1563605746]
 position = Vector2(0, -90)
 shape = SubResource("CapsuleShape2D_0ankp")
+disabled = true
 
 [node name="AttackBox" type="Area2D" parent="Player" unique_id=473520422]
 unique_name_in_owner = true
