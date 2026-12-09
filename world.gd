@@ -520,7 +520,7 @@ func grant_reward(id: int) -> String:
 		12:
 			speed /= 1.2
 			scoreMult *= 1.2
-			return "速度-20%但得分+40%"
+			return "速度-20%且得分+20%"
 	return ""
 
 func roll_reward() -> String:
