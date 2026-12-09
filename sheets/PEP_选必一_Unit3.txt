@@ -246,3 +246,15 @@ C/文娱节目:entertainment
 C/栏:column
 C/专栏:column
 C/柱状物:column
+F/ban:过去式=banned,过去分词=banned,现在分词=banning,三单形式=bans
+F/adopt:过去式=adopted,过去分词=adopted,现在分词=adopting,三单形式=adopts
+F/accompany:过去式=accompanied,过去分词=accompanied,现在分词=accompanying,三单形式=accompanies
+F/prohibit:过去式=prohibited,过去分词=prohibited,现在分词=prohibiting,三单形式=prohibits
+F/bless:过去式=blessed,过去分词=blessed,现在分词=blessing,三单形式=blesses
+F/stretch:过去式=stretched,过去分词=stretched,现在分词=stretching,三单形式=stretches
+F/cycle:过去式=cycled,过去分词=cycled,现在分词=cycling,三单形式=cycles
+F/wander:过去式=wandered,过去分词=wandered,现在分词=wandering,三单形式=wanders
+F/swing:过去式=swung,过去分词=swung,现在分词=swinging,三单形式=swings
+F/display:过去式=displayed,过去分词=displayed,现在分词=displaying,三单形式=displays
+F/appeal:过去式=appealed,过去分词=appealed,现在分词=appealing,三单形式=appeals
+F/steam:过去式=steamed,过去分词=steamed,现在分词=steaming,三单形式=steams

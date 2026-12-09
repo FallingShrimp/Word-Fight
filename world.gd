@@ -88,6 +88,9 @@ var bonusLabel: Label
 var comboHBox: HBoxContainer
 var comboGroup: Node2D
 var comboTween: Tween
+var specialLabel: Label
+var specialTween: Tween
+var specialWave := false
 var useSheet: String
 var sheetBasePath := "res://sheets"
 var sheetDialog: FileDialog
@@ -131,6 +134,7 @@ func _ready() -> void:
 	bonusLabel = $%Bonus
 	comboHBox = $%HBox
 	comboGroup = $%ComboGroup
+	specialLabel = $%SpecialWave
 	get_tree().paused = true
 	startBtn.pressed.connect(
 		func():
@@ -169,7 +173,10 @@ func _physics_process(delta: float) -> void:
 				if enemy is Enemy:
 					if enemy.position.x < getViewrect().position.x:
 						if not enemy.killing:
-							miss_enemy(easeDifficulty(randf_range(15, 30)))
+							miss_enemy(easeDifficulty(randf_range(15, 30)) * (2.0 if specialWave else 1.0))
+							if not specialWave and comboCount > 0:
+								combo_stop()
+								comboCount = 0
 						enemy.queue_free()
 		else:
 			if waveStarted:
@@ -179,7 +186,11 @@ func _physics_process(delta: float) -> void:
 			waveStarted = true
 			wavePerfect = true
 			missedThisWave = false
-			generateQuestion("【%s】", parser.words.keys().pick_random(), randi_range(2, 6))
+			specialWave = randf() < 0.25 and generateSpecialQuestion(randi_range(2, 6))
+			if specialWave:
+				special_pop()
+			else:
+				generateQuestion("【%s】", parser.words.keys().pick_random(), randi_range(2, 6))
 	speed += easeDifficulty(0.05) * delta
 	uiHp = lerpf(uiHp, hp, 0.1)
 	hpbar.max_value = maxHp
@@ -201,9 +212,38 @@ func generateQuestion(template: String, word: StringName, answerCount: int):
 	choices.shuffle()
 	answers.append_array(choices.slice(0, maxi(0, answerCount - 1)))
 	answers.shuffle()
+	spawnEnemies(answers, truthAnswer)
+func generateSpecialQuestion(answerCount: int) -> bool:
+	var formable := parser.getFormableWords()
+	if formable.is_empty():
+		return false
+	var word: StringName = formable.pick_random()
+	var forms := parser.words[word].forms
+	var formKey: StringName = forms.keys().pick_random()
+	var truthAnswer := forms[formKey]
+	questionLabel.text = "【%s】的%s？" % [word, formKey]
+	var others: Array[StringName] = []
+	for f in forms:
+		if forms[f] != truthAnswer:
+			others.append(forms[f])
+	var pool: Array[StringName] = []
+	for key in parser.words:
+		for f in parser.words[key].forms:
+			if parser.words[key].forms[f] != truthAnswer:
+				pool.append(parser.words[key].forms[f])
+	pool.shuffle()
+	var answers: Array = [truthAnswer]
+	for candidate in others + pool:
+		if answers.size() >= answerCount: break
+		if candidate not in answers:
+			answers.append(candidate)
+	answers.shuffle()
+	spawnEnemies(answers, truthAnswer)
+	return true
+func spawnEnemies(answers: Array, truthAnswer: StringName):
 	var i = 0
 	for answerWord in answers:
-		var enemy = Enemy.craete(answerWord, parser.words[answerWord])
+		var enemy = Enemy.craete(answerWord, parser.words.get(answerWord))
 		var vr = getViewrect()
 		enemy.position.x = vr.end.x + i * 1000
 		enemy.position.y = 0
@@ -517,8 +557,9 @@ func reward_hit(body: Enemy, by: Enemy.DefenseType) -> float:
 	if body.defenseType != by:
 		wavePerfect = false
 		if by == Enemy.DefenseType.ATTACK: dashBonusReady = false
-		if comboCount > 0: combo_stop()
-		comboCount = 0
+		if not specialWave:
+			if comboCount > 0: combo_stop()
+			comboCount = 0
 		return 0.0
 	comboCount += 1
 	var combo_mult := 1.0
@@ -536,7 +577,7 @@ func reward_hit(body: Enemy, by: Enemy.DefenseType) -> float:
 			hit_score_mult += dashHitBonus
 			dashBonusReady = false
 	# Freeze the value before Enemy's delayed death; attack sets global speed to zero.
-	return SCOREPERSECOND * maxf(saved_action_speed, 1.0) * 10 * scoreMult * hit_score_mult * combo_mult * (2.0 if doubleScoreWaves > 0 else 1.0)
+	return SCOREPERSECOND * maxf(saved_action_speed, 1.0) * 10 * scoreMult * hit_score_mult * combo_mult * (2.0 if doubleScoreWaves > 0 else 1.0) * (2.0 if specialWave else 1.0)
 
 func combo_pop() -> void:
 	comboLabel.text = "Combo x%d" % (comboCount - 1)
@@ -559,6 +600,18 @@ func combo_stop() -> void:
 	if comboTween: comboTween.kill()
 	comboTween = create_tween()
 	comboTween.tween_property(comboGroup, "position:x", -comboHBox.size.x - 40.0, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+
+func special_pop() -> void:
+	specialLabel.visible = true
+	if specialTween: specialTween.kill()
+	specialLabel.scale = Vector2.ONE * 0.2
+	specialLabel.modulate.a = 0.0
+	specialTween = create_tween()
+	specialTween.tween_property(specialLabel, "scale", Vector2.ONE, 0.4).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	specialTween.parallel().tween_property(specialLabel, "modulate:a", 1.0, 0.2)
+	specialTween.tween_interval(1.4)
+	specialTween.tween_property(specialLabel, "modulate:a", 0.0, 0.3)
+	specialTween.tween_callback(func(): specialLabel.visible = false)
 
 func miss_enemy(amount: float) -> void:
 	wavePerfect = false

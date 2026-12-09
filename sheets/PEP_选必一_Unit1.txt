@@ -237,3 +237,11 @@ C/草案:draft
 C/起草:draft
 C/草拟:draft
 C/严重急性呼吸综合征:SARS
+F/commit:过去式=committed,过去分词=committed,现在分词=committing,三单形式=commits
+F/evaluate:过去式=evaluated,过去分词=evaluated,现在分词=evaluating,三单形式=evaluates
+F/obtain:过去式=obtained,过去分词=obtained,现在分词=obtaining,三单形式=obtains
+F/defeat:过去式=defeated,过去分词=defeated,现在分词=defeating,三单形式=defeats
+F/analyse:过去式=analysed,过去分词=analysed,现在分词=analysing,三单形式=analyses
+F/extract:过去式=extracted,过去分词=extracted,现在分词=extracting,三单形式=extracts
+F/boil:过去式=boiled,过去分词=boiled,现在分词=boiling,三单形式=boils
+F/acknowledge:过去式=acknowledged,过去分词=acknowledged,现在分词=acknowledging,三单形式=acknowledges

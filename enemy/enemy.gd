@@ -43,7 +43,7 @@ func kill(by: DefenseType, earned_score: float = -1.0):
 		killing = true
 		await animator.animation_finished
 		linear_velocity = Vector2.ZERO
-		WorldManager.instance.miss_enemy(WorldManager.instance.easeDifficulty(randf_range(15, 30)))
+		WorldManager.instance.miss_enemy(WorldManager.instance.easeDifficulty(randf_range(15, 30)) * (2.0 if WorldManager.instance.specialWave else 1.0))
 		apply_central_impulse(Vector2.LEFT * 10000)
 func playHurt() -> void:
 	animator.play("hurt")

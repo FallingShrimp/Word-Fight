@@ -253,3 +253,11 @@ C/准确的:accurate
 C/精确的:accurate
 C/图书管理员:librarian
 C/图书馆馆长:librarian
+F/persuade:过去式=persuaded,过去分词=persuaded,现在分词=persuading,三单形式=persuades
+F/switch:过去式=switched,过去分词=switched,现在分词=switching,三单形式=switches
+F/obey:过去式=obeyed,过去分词=obeyed,现在分词=obeying,三单形式=obeys
+F/leak:过去式=leaked,过去分词=leaked,现在分词=leaking,三单形式=leaks
+F/detect:过去式=detected,过去分词=detected,现在分词=detecting,三单形式=detects
+F/combine:过去式=combined,过去分词=combined,现在分词=combining,三单形式=combines
+F/integrate:过去式=integrated,过去分词=integrated,现在分词=integrating,三单形式=integrates
+F/command:过去式=commanded,过去分词=commanded,现在分词=commanding,三单形式=commands
