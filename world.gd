@@ -85,6 +85,7 @@ var waveStarted := false
 var comboCount := 0
 var comboLabel: Label
 var bonusLabel: Label
+var comboHBox: HBoxContainer
 var comboGroup: Node2D
 var comboTween: Tween
 var useSheet: String
@@ -128,6 +129,7 @@ func _ready() -> void:
 	add_child(sheetError)
 	comboLabel = $%Combo
 	bonusLabel = $%Bonus
+	comboHBox = $%HBox
 	comboGroup = $%ComboGroup
 	get_tree().paused = true
 	startBtn.pressed.connect(
@@ -556,7 +558,7 @@ func combo_breathe() -> void:
 func combo_stop() -> void:
 	if comboTween: comboTween.kill()
 	comboTween = create_tween()
-	comboTween.tween_property(comboGroup, "position:x", -bonusLabel.size.x - 40.0, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	comboTween.tween_property(comboGroup, "position:x", -comboHBox.size.x - 40.0, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 
 func miss_enemy(amount: float) -> void:
 	wavePerfect = false

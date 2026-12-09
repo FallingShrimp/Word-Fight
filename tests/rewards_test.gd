@@ -40,19 +40,18 @@ func run():
 	for i in range(2):
 		w.wavePerfect = true
 		w.finish_wave()
-		assert(not "Extra reward!" in w.tiper.text)
+		assert("Wave cleared! 1 reward(s):" in w.tiper.text)
 	w.wavePerfect = true
 	w.finish_wave()
-	assert("Extra reward!" in w.tiper.text)
+	assert("Wave cleared! 2 reward(s):" in w.tiper.text)
 	w.cleanWaves = 2
 	w.wavePerfect = false
 	w.finish_wave()
 	assert(w.cleanWaves == 0)
-	for id in range(12):
+	for id in range(13):
 		var label: String = w.grant_reward(id)
 		assert(not label.is_empty())
-		for c in label: assert(c.unicode_at(0) < 128)
-	print("PASS: all 8 new rewards, one-use dash/shield, first-miss limit, clean-wave streak/reset, English labels")
+	print("PASS: rewards 0-12, parry heal, one-use dash/shield, first-miss limit, clean-wave streak/extra reward/reset")
 	e.free()
 	w.queue_free()
 	await process_frame

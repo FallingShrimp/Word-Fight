@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://y68dtygqa285" path="res://utils/wordparser.gd" id="1_c6gwx"]
 [ext_resource type="Script" uid="uid://d4kf8mn2xwq7p" path="res://Pauser.gd" id="2_pauser"]
 [ext_resource type="Shader" uid="uid://c7vq2m8h4nb6r" path="res://combo_label.gdshader" id="3_combofx"]
-[ext_resource type="Shader" uid="uid://d1oq3v8n5w2kt" path="res://combo_bonus.gdshader" id="4_bonusfx"]
 [ext_resource type="Texture2D" uid="uid://bd5b18v2olr31" path="res://player/HoHoYee_Run00.png" id="3_ee7l0"]
 [ext_resource type="Texture2D" uid="uid://b5v0fnhmtavq0" path="res://tiles/decoratorsandroad.png" id="3_gn8l5"]
 [ext_resource type="Shader" uid="uid://b4kxx4yf53e64" path="res://ring.gdshader" id="4_0fk6b"]
@@ -575,34 +574,6 @@ height = 296.0
 radius = 190.0
 height = 512.0
 
-[sub_resource type="Gradient" id="Gradient_combo"]
-offsets = PackedFloat32Array(0, 0.166667, 0.333333, 0.5, 0.666667, 0.833333, 1)
-colors = PackedColorArray(1, 0, 0, 1, 1, 0.42857146, 0, 1, 1, 0.91940284, 0, 1, 0, 0.9252813, 0, 1, 0, 1, 1, 1, 0, 0.41459322, 1, 1, 0.6363635, 0, 1, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_combo"]
-gradient = SubResource("Gradient_combo")
-height = 4
-fill_from = Vector2(0, 0.5)
-fill_to = Vector2(1, 0.5)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_combo"]
-shader = ExtResource("3_combofx")
-shader_parameter/speed = 5.0
-shader_parameter/band_count = 16.0
-shader_parameter/angle = -0.52359
-shader_parameter/band_softness = 0.5
-shader_parameter/palette_size = 16.0
-shader_parameter/palette = SubResource("GradientTexture2D_combo")
-
-[sub_resource type="LabelSettings" id="LabelSettings_bonus"]
-font_size = 48
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_bonus"]
-shader = ExtResource("4_bonusfx")
-
-[sub_resource type="LabelSettings" id="LabelSettings_combo"]
-font_size = 80
-
 [sub_resource type="LabelSettings" id="LabelSettings_qbbl8"]
 font_size = 40
 outline_size = 4
@@ -646,6 +617,32 @@ font_color = Color(1, 1, 1, 0.4)
 
 [sub_resource type="LabelSettings" id="LabelSettings_fotg4"]
 font_size = 200
+
+[sub_resource type="Gradient" id="Gradient_combo"]
+offsets = PackedFloat32Array(0, 0.166667, 0.333333, 0.5, 0.666667, 0.833333, 1)
+colors = PackedColorArray(1, 0, 0, 1, 1, 0.42857146, 0, 1, 1, 0.91940284, 0, 1, 0, 0.9252813, 0, 1, 0, 1, 1, 1, 0, 0.41459322, 1, 1, 0.6363635, 0, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_combo"]
+gradient = SubResource("Gradient_combo")
+height = 4
+fill_from = Vector2(0, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_combo"]
+shader = ExtResource("3_combofx")
+shader_parameter/speed = 5.0
+shader_parameter/band_count = 16.0
+shader_parameter/angle = -0.52359
+shader_parameter/band_softness = 0.5
+shader_parameter/palette_size = 16.0
+shader_parameter/palette = SubResource("GradientTexture2D_combo")
+
+[sub_resource type="LabelSettings" id="LabelSettings_combo"]
+font_size = 80
+
+[sub_resource type="LabelSettings" id="LabelSettings_bonus"]
+font_size = 30
+font_color = Color(1, 1, 1, 0.70000005)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6687g"]
 bg_color = Color(0, 0, 0, 1)
@@ -832,38 +829,8 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 0, 0, 0.25)
 
-[node name="ComboGroup" type="Node2D" parent="CanvasLayer" unique_id=1937564209]
-unique_name_in_owner = true
-position = Vector2(40, 180)
-visible = false
-
-[node name="Bonus" type="Label" parent="CanvasLayer/ComboGroup" unique_id=2098374612]
-unique_name_in_owner = true
-layout_mode = 0
-material = SubResource("ShaderMaterial_bonus")
-offset_left = -20.0
-offset_top = -60.0
-offset_right = 500.0
-offset_bottom = 60.0
-text = "+0%"
-label_settings = SubResource("LabelSettings_bonus")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Combo" type="Label" parent="CanvasLayer/ComboGroup" unique_id=2098374611]
-unique_name_in_owner = true
-z_index = 1
-material = SubResource("ShaderMaterial_combo")
-layout_mode = 0
-offset_top = -60.0
-offset_right = 480.0
-offset_bottom = 60.0
-text = "Combo x1"
-label_settings = SubResource("LabelSettings_combo")
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/Control" unique_id=110306969]
+z_index = 1
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -982,6 +949,35 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "GAME OVER"
 label_settings = SubResource("LabelSettings_fotg4")
+
+[node name="ComboGroup" type="Node2D" parent="CanvasLayer" unique_id=1937564209]
+unique_name_in_owner = true
+visible = false
+position = Vector2(40, 180)
+
+[node name="HBox" type="HBoxContainer" parent="CanvasLayer/ComboGroup" unique_id=2098374613]
+unique_name_in_owner = true
+z_index = 1
+offset_top = -60.0
+offset_bottom = 60.0
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Combo" type="Label" parent="CanvasLayer/ComboGroup/HBox" unique_id=2098374611]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_combo")
+layout_mode = 2
+text = "Combo x1"
+label_settings = SubResource("LabelSettings_combo")
+vertical_alignment = 1
+
+[node name="Bonus" type="Label" parent="CanvasLayer/ComboGroup/HBox" unique_id=2098374612]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+text = "+0%"
+label_settings = SubResource("LabelSettings_bonus")
+vertical_alignment = 1
 
 [node name="Starter" type="Control" parent="CanvasLayer" unique_id=1521491592]
 unique_name_in_owner = true
