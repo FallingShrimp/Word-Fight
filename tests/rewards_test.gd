@@ -13,12 +13,15 @@ func run():
 	assert(w.hp == 53)
 	e.defenseType = Enemy.DefenseType.ATTACK
 	w.segmentAnimationID = 3
+	w.comboCount = 0
 	w.grant_reward(5)
-	assert(is_equal_approx(w.reward_hit(e, Enemy.DefenseType.ATTACK), 1200))
+	assert(is_equal_approx(w.reward_hit(e, Enemy.DefenseType.ATTACK), 2200))
 	w.grant_reward(7)
 	w.dashBonusReady = true
-	assert(is_equal_approx(w.reward_hit(e, Enemy.DefenseType.ATTACK), 1500))
-	assert(is_equal_approx(w.reward_hit(e, Enemy.DefenseType.ATTACK), 1200))
+	w.comboCount = 0
+	assert(is_equal_approx(w.reward_hit(e, Enemy.DefenseType.ATTACK), 2500))
+	w.comboCount = 0
+	assert(is_equal_approx(w.reward_hit(e, Enemy.DefenseType.ATTACK), 2200))
 	w.grant_reward(6)
 	w.hurt(20)
 	assert(w.hp == 53 and w.shields == 0)
@@ -31,7 +34,8 @@ func run():
 	assert(w.maxHp == 110 and w.hp == 33)
 	w.grant_reward(11)
 	assert(w.doubleScoreWaves == 3)
-	assert(is_equal_approx(w.reward_hit(e, Enemy.DefenseType.ATTACK), 2400))
+	w.comboCount = 0
+	assert(is_equal_approx(w.reward_hit(e, Enemy.DefenseType.ATTACK), 4400))
 	w.grant_reward(8)
 	for i in range(2):
 		w.wavePerfect = true

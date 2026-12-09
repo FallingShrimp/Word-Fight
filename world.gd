@@ -82,6 +82,11 @@ var firstMissGuard := false
 var missedThisWave := false
 var wavePerfect := true
 var waveStarted := false
+var comboCount := 0
+var comboLabel: Label
+var bonusLabel: Label
+var comboGroup: Node2D
+var comboTween: Tween
 var useSheet: String
 var sheetBasePath := "res://sheets"
 var sheetDialog: FileDialog
@@ -121,6 +126,9 @@ func _ready() -> void:
 	sheetError.title = "词表加载失败"
 	sheetError.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(sheetError)
+	comboLabel = $%Combo
+	bonusLabel = $%Bonus
+	comboGroup = $%ComboGroup
 	get_tree().paused = true
 	startBtn.pressed.connect(
 		func():
@@ -507,7 +515,14 @@ func reward_hit(body: Enemy, by: Enemy.DefenseType) -> float:
 	if body.defenseType != by:
 		wavePerfect = false
 		if by == Enemy.DefenseType.ATTACK: dashBonusReady = false
+		if comboCount > 0: combo_stop()
+		comboCount = 0
 		return 0.0
+	comboCount += 1
+	var combo_mult := 1.0
+	if comboCount >= 2:
+		combo_pop()
+		combo_mult = 1.0 + (comboCount - 1) * easeDifficulty(0.1)
 	var hit_score_mult := 1.0
 	if by == Enemy.DefenseType.PARRY:
 		hp = minf(maxHp, hp + parryHeal)
@@ -519,7 +534,29 @@ func reward_hit(body: Enemy, by: Enemy.DefenseType) -> float:
 			hit_score_mult += dashHitBonus
 			dashBonusReady = false
 	# Freeze the value before Enemy's delayed death; attack sets global speed to zero.
-	return SCOREPERSECOND * maxf(saved_action_speed, 1.0) * 10 * scoreMult * hit_score_mult * (2.0 if doubleScoreWaves > 0 else 1.0)
+	return SCOREPERSECOND * maxf(saved_action_speed, 1.0) * 10 * scoreMult * hit_score_mult * combo_mult * (2.0 if doubleScoreWaves > 0 else 1.0)
+
+func combo_pop() -> void:
+	comboLabel.text = "Combo x%d" % (comboCount - 1)
+	bonusLabel.text = "+%d%%" % roundi((comboCount - 1) * easeDifficulty(0.1) * 100.0)
+	comboGroup.visible = true
+	comboGroup.position.x = 40.0
+	if comboTween: comboTween.kill()
+	comboGroup.scale = Vector2.ONE * 0.2
+	comboTween = create_tween()
+	comboTween.tween_property(comboGroup, "scale", Vector2.ONE * 1.4, 0.3).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	comboTween.tween_property(comboGroup, "scale", Vector2.ONE, 0.2)
+	comboTween.tween_callback(combo_breathe)
+
+func combo_breathe() -> void:
+	comboTween = create_tween().set_loops()
+	comboTween.tween_property(comboGroup, "scale", Vector2.ONE * 1.08, 0.9).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	comboTween.tween_property(comboGroup, "scale", Vector2.ONE, 0.9).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+func combo_stop() -> void:
+	if comboTween: comboTween.kill()
+	comboTween = create_tween()
+	comboTween.tween_property(comboGroup, "position:x", -bonusLabel.size.x - 40.0, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 
 func miss_enemy(amount: float) -> void:
 	wavePerfect = false
