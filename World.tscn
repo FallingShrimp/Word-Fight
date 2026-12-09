@@ -611,14 +611,11 @@ font_size = 70
 outline_size = 10
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_special"]
-font_size = 96
+[sub_resource type="LabelSettings" id="LabelSettings_specialtip"]
+font_size = 36
 font_color = Color(1, 0.92, 0.35, 1)
-outline_size = 14
-outline_color = Color(0.55, 0.18, 0.02, 1)
-shadow_size = 8
-shadow_color = Color(0, 0, 0, 0.4)
-shadow_offset = Vector2(4, 4)
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_am3no"]
 font_size = 30
@@ -959,25 +956,13 @@ grow_vertical = 2
 text = "GAME OVER"
 label_settings = SubResource("LabelSettings_fotg4")
 
-[node name="SpecialWave" type="Label" parent="CanvasLayer" unique_id=1937564210]
+[node name="SpecialTip" type="Label" parent="CanvasLayer/Control/VBoxContainer" unique_id=1937564210]
 unique_name_in_owner = true
 visible = false
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -320.0
-offset_top = -180.0
-offset_right = 320.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset = Vector2(320, 100)
+layout_mode = 2
+size_flags_horizontal = 4
 text = "Special Wave"
-label_settings = SubResource("LabelSettings_special")
-horizontal_alignment = 1
-vertical_alignment = 1
+label_settings = SubResource("LabelSettings_specialtip")
 
 [node name="ComboGroup" type="Node2D" parent="CanvasLayer" unique_id=1937564209]
 unique_name_in_owner = true

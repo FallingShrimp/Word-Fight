@@ -89,7 +89,6 @@ var comboHBox: HBoxContainer
 var comboGroup: Node2D
 var comboTween: Tween
 var specialLabel: Label
-var specialTween: Tween
 var specialWave := false
 var useSheet: String
 var sheetBasePath := "res://sheets"
@@ -134,7 +133,7 @@ func _ready() -> void:
 	bonusLabel = $%Bonus
 	comboHBox = $%HBox
 	comboGroup = $%ComboGroup
-	specialLabel = $%SpecialWave
+	specialLabel = $%SpecialTip
 	get_tree().paused = true
 	startBtn.pressed.connect(
 		func():
@@ -187,9 +186,8 @@ func _physics_process(delta: float) -> void:
 			wavePerfect = true
 			missedThisWave = false
 			specialWave = randf() < 0.25 and generateSpecialQuestion(randi_range(2, 6))
-			if specialWave:
-				special_pop()
-			else:
+			specialLabel.visible = specialWave
+			if not specialWave:
 				generateQuestion("【%s】", parser.words.keys().pick_random(), randi_range(2, 6))
 	speed += easeDifficulty(0.05) * delta
 	uiHp = lerpf(uiHp, hp, 0.1)
@@ -536,6 +534,7 @@ func roll_reward() -> String:
 	return grant_reward(pool.pick_random())
 
 func finish_wave() -> void:
+	specialLabel.visible = false
 	# Expire the wave just completed before rolling rewards for the next wave.
 	doubleScoreWaves = maxi(0, doubleScoreWaves - 1)
 	var extra := false
@@ -600,18 +599,6 @@ func combo_stop() -> void:
 	if comboTween: comboTween.kill()
 	comboTween = create_tween()
 	comboTween.tween_property(comboGroup, "position:x", -comboHBox.size.x - 40.0, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-
-func special_pop() -> void:
-	specialLabel.visible = true
-	if specialTween: specialTween.kill()
-	specialLabel.scale = Vector2.ONE * 0.2
-	specialLabel.modulate.a = 0.0
-	specialTween = create_tween()
-	specialTween.tween_property(specialLabel, "scale", Vector2.ONE, 0.4).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-	specialTween.parallel().tween_property(specialLabel, "modulate:a", 1.0, 0.2)
-	specialTween.tween_interval(1.4)
-	specialTween.tween_property(specialLabel, "modulate:a", 0.0, 0.3)
-	specialTween.tween_callback(func(): specialLabel.visible = false)
 
 func miss_enemy(amount: float) -> void:
 	wavePerfect = false
