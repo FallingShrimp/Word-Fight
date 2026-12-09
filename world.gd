@@ -480,20 +480,20 @@ static func addScore(amount: float) -> void:
 func grant_reward(id: int) -> String:
 	match id:
 		0:
-			defense += 20
-			return "防御+20"
+			defense += 6
+			return "防御+6"
 		1:
 			scoreMult += 0.08
 			return "伤害+8%"
 		2:
-			hp = minf(hp + 15, maxHp)
-			return "恢复15点HP"
+			hp = minf(hp + 5, maxHp)
+			return "恢复5点HP"
 		3:
-			attackSpeedMult += 0.1
-			return "攻击速度+10%"
+			attackSpeedMult += 0.05
+			return "攻击速度+5%"
 		4:
-			parryHeal += 3
-			return "完美格挡时恢复3点HP"
+			parryHeal += 2
+			return "完美格挡时恢复2点HP"
 		5:
 			thirdHitBonus += 0.20
 			return "普攻第三段伤害+20%"
@@ -511,16 +511,16 @@ func grant_reward(id: int) -> String:
 			firstMissGuard = true
 			return "每波首次受到的伤害-50%"
 		10:
-			maxHp += 10
-			hp = minf(hp + 10, maxHp)
-			return "生命上限+10"
+			maxHp += 5
+			hp = minf(hp + 5, maxHp)
+			return "生命上限+5"
 		11:
 			doubleScoreWaves += 3
-			return "接下来的3波中伤害+100%"
+			return "接下来的3波中造成的伤害+100%"
 		12:
-			speed /= 1.4
-			scoreMult *= 1.4
-			return "速度-40%但得分+40%"
+			speed /= 1.2
+			scoreMult *= 1.2
+			return "速度-20%但得分+40%"
 	return ""
 
 func roll_reward() -> String:

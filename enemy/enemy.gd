@@ -17,10 +17,9 @@ var hurtTween: Tween
 func _ready() -> void:
 	if Engine.is_editor_hint(): return
 	shape = hitbox.shape
-	if is_instance_valid(word):
-		textLabel.text = wordName
-		await get_tree().process_frame
-		shape.size = box.size
+	textLabel.text = wordName
+	await get_tree().process_frame
+	shape.size = box.size
 	add_to_group("enemies")
 func _physics_process(_delta: float) -> void:
 	if Engine.is_editor_hint(): return
